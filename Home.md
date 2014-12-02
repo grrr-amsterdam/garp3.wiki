@@ -1,1 +1,53 @@
-Welcome to the garp3 wiki!
+# Garp v3 Docs
+
+This documentation is about coding with Garp. For all workstation-based actions like building and releasing a project, deploying, or asset distribution, please see the [Golem Docs](http://code.grrr.nl/golem/wiki).
+
+To start a Garp project on your machine, see the [Golem quickstart guide](http://code.grrr.nl/golem/wiki/quickstart).
+
+## Core
+[Models](models)
+
+[Extended Model](extendedmodel)
+
+[Spawn](spawn) — Model generator
+
+[Routing](routing)
+
+[Authentication](authentication)
+
+[Images](images)
+
+[Snippets](snippets) — Loose fragments of content
+
+[Internationalisation](internationalisation) — I18n
+
+[Cache](cache)
+
+[Commandline](cli)
+
+[Utility](util)
+
+[Views](views)
+
+[Unit testing](unit-testing)
+
+
+## Modules
+[CMS](cms)
+
+[Forms](forms)
+
+[Facebook](facebook)
+
+[Email](email)
+
+[Pagination](pagination)
+
+[Flash messages](flash-messages) — Alerts
+
+[Vimeo](vimeo)
+
+## Meta
+[Coding standards](coding-standards)
+
+[Changelist](changelist)
