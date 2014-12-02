@@ -1,0 +1,1 @@
+Using [Amazon SES](amazon-ses) to send email.
