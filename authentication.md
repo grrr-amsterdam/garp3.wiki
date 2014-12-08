@@ -19,8 +19,8 @@ auth.adapters.facebook.class = "Facebook"
 ```
 Facebook app configuration: these credentials can be found on Facebook.
 ```
-auth.adapters.facebook.appId = "334681097165"
-auth.adapters.facebook.secret = "6bcba210d743f01b506bd4178b0bcb6f"
+auth.adapters.facebook.appId = "332681197475"
+auth.adapters.facebook.secret = "6bcba24a51f01b306bf4178b0bcb6f"
 ```
 Mapping configuration, this maps Facebook OG data columns to our own database columns
 Note that the part between brackets is the column name on the Facebook side, the part after that, `= "name"`, is the column name in our own database.
