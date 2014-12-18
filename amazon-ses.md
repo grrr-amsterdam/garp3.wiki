@@ -1,4 +1,9 @@
-# Using regular `Zend_Mail`
+# Amazon SES
+
+Amazon Simple Email Service is a great service to send emails.  
+Garp provides a couple of ways to interact with the service.
+
+## Using regular `Zend_Mail`
 
 Garp offers `Garp_Mail_Transport_AmazonSes` to use in tandem with `Zend_Mail`. This is the preferred way of sending emails thru SES.
 
@@ -20,29 +25,13 @@ $mail->send(new App_Mail_Transport_AmazonSES(
 
 Because the transport is separate, it's easy to insert a mock transport when unit testing your app.
 
-# Using `Garp_Service_Amazon_Ses`
+## Using `Garp_Service_Amazon_Ses`
 
 For a long time this was the preferred way of sending email thru the service. Its documentation is still here for historical purposes, but using `Garp_Mail_Transport_AmazonSes` as described above is just a much better idea in general.
 
 Do note that `Garp_Service_Amazon_Ses` provides some administrative functions that can be useful.
 
-## Unit testing
-
-There's also `Garp_Service_Amazon_SesMock`. This can be used when unit testing. It doesn't send the actual mail but saves the HTTP API request it would've normally done.
-
-```php
-// In your test file:
-// Execute some code that would normally send 4 emails
-
-$mockMailer = new Garp_Service_Amazon_SesMock();
-$this->assertCount(4, $mockMailer->getRequests());
-
-// Get requests by index in order they're made (1 means the second request)
-$this->assertEquals('that-guy@his-crib.compton', $mockMailer->getRequest(1)['Destination']['To']);
-```
-
-
-# Configuring the email service
+## Configuring the email service
 
 First off, you'll need an Amazon SES account. To send mail from or to addresses which are not validated by an email link, you'll need production access. Most of the time, the permit is assigned the next working day, but it might take longer.
 
@@ -55,7 +44,7 @@ amazon.ses.fromAddress = "me@my-crib.compton"
 ```
 
 
-# Sending email
+## Sending email
 ```php
 $ses = new Garp_Service_Amazon_Ses();
 $success = $ses->sendEmail(array(
@@ -70,9 +59,7 @@ $success = $ses->sendEmail(array(
 ));
 ```
 
-
-
-# Sending raw emails
+## Sending raw emails
 
 If you need more control over the headers and such, you can use the `sendRawEmail()` method.
 ```php
@@ -84,7 +71,7 @@ $response = $ses->sendRawEmail(array(
 ));
 ```
 
-# Administrative functions
+## Administrative functions
 
 There are various administrative functions to manage your SES account:
 
@@ -106,3 +93,19 @@ $ g ses listAddresses
 $ g ses quota
 $ g ses stats
 ```
+
+## Unit testing
+
+There's also `Garp_Service_Amazon_SesMock`. This can be used when unit testing. It doesn't send the actual mail but saves the HTTP API request it would've normally done.
+
+```php
+// In your test file:
+// Execute some code that would normally send 4 emails
+
+$mockMailer = new Garp_Service_Amazon_SesMock();
+$this->assertCount(4, $mockMailer->getRequests());
+
+// Get requests by index in order they're made (1 means the second request)
+$this->assertEquals('that-guy@his-crib.compton', $mockMailer->getRequest(1)['Destination']['To']);
+```
+
