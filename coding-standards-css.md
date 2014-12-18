@@ -5,8 +5,8 @@
 - Never use IDs in CSS, ever. They have no advantage over classes (anything you can do with an ID, you can do with a class), they cannot be reused, and their specificity is way, way too high. Even an infinite number of chained classes will not trump the specificity of one ID.
 - Do not nest selectors unnecessarily. If `.header-nav {}` will work, never use `.header .header-nav {};` to do so will literally double the specificity of the selector without any benefit.
 - Do not qualify selectors unless you have a compelling reason to do so. If `.nav {}` will work, do not use `ul.nav {};` to do so would limit the places you can use the .nav class, but it also increases the specificity of the selector, again, with no real gain.
-- If you absolutely have to increase specificity, double the class name. For example: `.button.button` is twice as specific as `.button`.
-- Never couple javascript and css, if you need an anchor for your javascript prepend it with .js. Example: `<a class="js-toggle-lightbox">View large image</a>`.
+- If you absolutely have to increase specificity, double the class name. For example: `.button.button` is twice as specific as `.button`. If you feel a bit dirty doing this consider it a good sign.
+- Never couple javascript and css. If you need a class as an anchor for your javascript, prepend it with `.js`. Example: `<a class="js-toggle-lightbox">View large image</a>`.
 
 ## Writing style
 - Write single line css, except when lines get above 80 characters. If this happens, split up css per block according to the blocks defined below underneath 'Property order'.
@@ -37,8 +37,8 @@
 
 ## Naming things
 - Everything lowercase, always.
-- Multiple words are separated by a dash (e.g. block-link, not block_link)
-- Shortest name possible, while still being descriptive. So not .picture, but .profile-picture. Maybe even .comment-author-profile-picture.
+- Multiple words are separated by a dash (e.g. `block-link`, not `block_link`)
+- Shortest name possible, while still being descriptive. So not `.picture`, but `.profile-picture`. Maybe even `.comment-author-profile-picture` if it's a huge project.
 - No abbreviations. Don't shorten 'image' to 'img' since there is no clear rule on common abbreviations.
 
 # Property order
@@ -53,7 +53,6 @@
 **Example**
 
 ```scss
-
 .module--variation {
 	@extend %module; position: absolute; top: 50%; left: 50%;
 	display: block; width: 200px; height: 200px; margin: -100px 0 0 -100px;
@@ -126,6 +125,8 @@ If you need to tell the beer that it can't be higher than 200px because otherwis
   </div>
 ```
 
+*When in doubt, split up the module*
+
 ### Only use extend if you really have to, and never extend outside of a module.
 Do not use Sass' extend function across modules. This will couple them and thus styles will cascade. The goal of modular css is to prevent this and keep each module independent.
 
@@ -142,16 +143,16 @@ Nesting modules is allowed, for example:
   </div>
 ```
 
-Please adhere to these rules:
+*Please adhere to these rules:*
 - Neither module name can appear in the file of the other module (see 'Every selector in a module should start with the module name' above).
 - The outer module controls positioning. If you have a button in the top right corner of an image, setting the position inside the button module will prevent its reuse elsewhere. Create an image__button or image__anchor selector to control positioning.
 
 # BEM (Block Element Modifier)
-BEM – meaning block, element, modifier – is a front-end naming methodology thought up by the guys at [Yandex](http://www.yandex.ru/). It is a smart way of naming your CSS classes to give them more transparency and meaning to other developers. They are far more strict and informative, which makes the BEM naming convention ideal for teams of developers on larger projects that might last a while.
+BEM–meaning block, element, modifier–is a front-end naming methodology thought up by the guys at [Yandex](http://www.yandex.ru/). It is a smart way of naming your CSS classes to give them more transparency and meaning to other developers. They are far more strict and informative, which makes the BEM naming convention ideal for teams of developers on larger projects that might last a while.
 
 It is important to note that we use a naming scheme based on BEM, but [honed by Nicolas Gallagher](http://nicolasgallagher.com/about-html-semantics-front-end-architecture/).
 
-```
+```css
 .block {}
 .block__element {}
 .block--modifier {}
@@ -165,7 +166,6 @@ It is important to note that we use a naming scheme based on BEM, but [honed by 
 
 **HTML**
 ```html
-
 <article class="event">
   <figure class="event__image">
     ...
@@ -175,9 +175,8 @@ It is important to note that we use a naming scheme based on BEM, but [honed by 
     ...
   </div>
 </article>
-
-
 ```
+
 **CSS**
 
 ```css
