@@ -29,7 +29,9 @@
 ```scss
 .element {
 	padding: 20px;
-	@include bp-min($small) { padding: 40px; }
+	@include bp-min($small) { 
+		padding: 40px;
+	}
 }
 ```
 
