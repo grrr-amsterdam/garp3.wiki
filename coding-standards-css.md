@@ -72,7 +72,7 @@ If you have a module called `.event`, there should be a corresponding `_event.sc
 ### Every selector in a module should start with the module name.
 In the file `_event.scss`, all selectors should start with `.event`. Using other module selectors would prevent you from swapping out that module for another one at a later time.
 
-** Incorrect **
+**Incorrect**
 ```html
   <ul class="block-list">
     <li><article class="event">
@@ -86,7 +86,7 @@ In the file `_event.scss`, all selectors should start with `.event`. Using other
 .block-list .event { margin-bottom: 30px; }
 ```
 
-** Correct **
+**Correct**
 ```html
   <ul class="block-list">
     <li><article class="event block-list__item">
