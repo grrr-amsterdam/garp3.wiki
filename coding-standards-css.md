@@ -20,8 +20,7 @@
 - Never more than one pair of open/close curly braces on a line
 
 ** Incorrect **
-```
-#!scss
+```scss
 .element{ padding:20px;
 	@include bp-min($small){ padding:40px; }}
 ```
