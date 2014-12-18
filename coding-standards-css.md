@@ -8,7 +8,7 @@
 - If you absolutely have to increase specificity, double the class name. For example: `.button.button` is twice as specific as `.button`. If you feel a bit dirty doing this consider it a good sign.
 - Never couple javascript and css. If you need a class as an anchor for your javascript, prepend it with `.js`. Example: `<a class="js-toggle-lightbox">View large image</a>`.
 
-## Writing style
+# Writing style
 - Write single line css, except when lines get above 80 characters. If this happens, split up css per block according to the blocks defined below underneath 'Property order'.
 - If you break to multiple lines, the first line is for the selector only.
 - 80 characters line length, safe to ignore when needed (e.g. gradient syntax)
@@ -35,7 +35,7 @@
 }
 ```
 
-## Naming things
+# Naming things
 - Everything lowercase, always.
 - Multiple words are separated by a dash (e.g. `block-link`, not `block_link`)
 - Shortest name possible, while still being descriptive. So not `.picture`, but `.profile-picture`. Maybe even `.comment-author-profile-picture` if it's a huge project.
