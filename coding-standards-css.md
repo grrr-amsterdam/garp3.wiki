@@ -26,8 +26,7 @@
 ```
 
 ** Correct **
-```
-#!scss
+```scss
 .element {
 	padding: 20px;
 	@include bp-min($small) { padding: 40px; }
@@ -51,8 +50,7 @@
 
 **Example**
 
-```
-#!scss
+```scss
 
 .module--variation {
 	@extend %module; position: absolute; top: 50%; left: 50%;
@@ -74,32 +72,28 @@ If you have a module called `.event`, there should be a corresponding `_event.sc
 In the file `_event.scss`, all selectors should start with `.event`. Using other module selectors would prevent you from swapping out that module for another one at a later time.
 
 ** Incorrect **
-```
-#!html
+```html
   <ul class="block-list">
     <li><article class="event">
     ...
     </article></li>
   </ul>
 ```
-```
-#!scss
+```scss
 /* Block list module */
 .block-list { padding: 20px; background: #ddd; }
 .block-list .event { margin-bottom: 30px; }
 ```
 
 ** Correct **
-```
-#!html
+```html
   <ul class="block-list">
     <li><article class="event block-list__item">
     ...
     </article></li>
   </ul>
 ```
-```
-#!scss
+```scss
 /* Block list module */
 .block-list { padding: 20px; background: #ddd; }
 .block-list__item { margin-bottom: 30px; }
@@ -111,8 +105,7 @@ If you find that there is a module inside another module which can be **independ
 If you need to tell the beer that it can't be higher than 200px because otherwise it will spill over, you can create a `glass__contents` child and apply the styling to that. This way, if you later swap the beer for milk, the milk will adhere to the same rule. Whereas if you put the beer in a pitcher, it's not restricted to the 200px limit.
 
 **Incorrect**
-```
-#!html
+```html
 
   <div class="glass">
     <div class="glass__beer">
@@ -122,8 +115,7 @@ If you need to tell the beer that it can't be higher than 200px because otherwis
 ```
 
 **Correct**
-```
-#!html
+```html
 
   <div class="glass">
     <div class="glass__contents beer">
@@ -132,11 +124,23 @@ If you need to tell the beer that it can't be higher than 200px because otherwis
   </div>
 ```
 
-### Only extend within the same module
+### Only use extend if you really have to, and never extend outside of a module.
 Do not use Sass' extend function across modules. This will couple them and thus styles will cascade. The goal of modular css is to prevent this and keep each module independent.
 
+Extends in general make your code more complex and can lead to code bloat if used incorrectly. Therefore refrain from extending as much as possible.
+
 ### Nesting modules
-Nesting modules is allowed, as long as these rules are followed:
+Nesting modules is allowed, for example:
+```html
+
+  <div class="glass">
+    <div class="glass__contents beer">
+    ...
+    </div>
+  </div>
+```
+
+Please adhere to these rules:
 - Neither module name can appear in the file of the other module (see 'Every selector in a module should start with the module name' above).
 - The outer module controls positioning. If you have a button in the top right corner of an image, setting the position inside the button module will prevent its reuse elsewhere. Create an image__button or image__anchor selector to control positioning.
 
@@ -158,8 +162,7 @@ It is important to note that we use a naming scheme based on BEM, but [honed by 
 ### Example
 
 **HTML**
-```
-#!html
+```html
 
 <article class="event">
   <figure class="event__image">
@@ -175,8 +178,7 @@ It is important to note that we use a naming scheme based on BEM, but [honed by 
 ```
 **CSS**
 
-```
-#!scss
+```css
 .event { padding: 20px; background: #ddd; }
 .event__image { float: left; margin-left: -100px; }
 .event__title { margin-bottom: 1em; font-size: 3em; }
@@ -188,32 +190,33 @@ Outside of the block, element, modifier selectors, you can only use tag selector
 
 To clarify: you cannot have `.event` and `.event-list` in the same module/file, since `.event-list` is not a child or modifier of `.event`.
 
-### Do not write nested child selectors
-Every module has only one parent. For example `.event__figure` and `.event__image` are both children of .event. This is not valid: `.event__figure__image`
+### Child elements can only be one level deep
+If a child is nested multiple levels deep, it still references only the top module in it's name. For example `.event__figure` and `.event__image` are both children of `.event`.
 
-### Do not write nested modifiers
-When using nested modifiers, that would mean that they are coupled and thus have a relationship with each other. If this is the case, they should be refactored to a single joined modifier. If this is not the case, use two separate classes in your html.
+Do not write nested selectors like so:
+```css
+.event__figure__image
+```
+
+### Only use a single modifier per selector
+Using multiple modifiers would lead to the styles for the modifiers becoming coupled, and thus imply that they have a relationship with each other. If this is the case, they should be refactored to a single joined modifier. If this is not the case, use two separate classes in your html.
 
 **Incorrect**
-```
-#!html
-
+```html
   <figure class="event__image--tall--indented">
     ...
   </figure>
 ```
 
 **Correct**
-```
-#!html
-
+```html
   <figure class="event__image--tall event__image--indented">
     ...
   </figure>
 ```
 
 
-### Resources
+### Further reading
 - [OOCSS](http://oocss.org/)
 - [SmaCSS](https://smacss.com/)
 - [BEM](http://csswizardry.com/2013/01/mindbemding-getting-your-head-round-bem-syntax/)
