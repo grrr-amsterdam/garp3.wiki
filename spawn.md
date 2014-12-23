@@ -54,6 +54,8 @@ Also, for the binding models, which act as intermediary in hasAndBelongsToMany r
 # Inputs
 Each content model consists of one or more fields. These are mostly input fields, but can also contain system values.
 
+[Model properties](spawn-model-properties)
+
 [Input types](spawn-input-types)
 
 [Input properties](spawn-input-properties)
