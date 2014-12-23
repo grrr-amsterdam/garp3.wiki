@@ -1,0 +1,14 @@
+* order
+* label
+* description
+* route
+* creatable
+* deletable
+* quickAddable
+* visible
+* module
+* behaviors
+* relations
+* unique
+* inputs
+* listFields
