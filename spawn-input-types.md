@@ -1,4 +1,4 @@
-# Input types
+# Spawn input types
 
 For a more complete overview of the various properties that inputs can have, see the separate chapter on [Spawn input properties](spawn-input-properties).
 
