@@ -1,5 +1,7 @@
 # Input types
 
+For a more complete overview of the various properties that inputs can have, see the separate chapter on [Spawn input properties](spawn-input-properties).
+
 ### text
 
 Text fields are the default fields, which means that if you provide no type argument for an input field, it is assumed you want to store plain text.
