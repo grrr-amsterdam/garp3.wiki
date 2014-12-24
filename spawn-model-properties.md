@@ -37,13 +37,15 @@ Whether this model is visible by default in the cms main model menu.
 By default, this is `default`. If set to `garp`, it will inherit the Garp model configuration of the same name.
 
 ## behaviors
+Model behaviors. See the separate chapter on [Spawn behaviors](spawn-behaviors).
 
 ## relations
+Model relations. See the separate chapter on [Spawn relations](spawn-relations).
 
 ## unique
 
 ## inputs
-The various fields, see separate chapter on this.
+The various fields, see separate chapter on [Spawn input types](spawn-input-types).
 
 ## listFields
 A list of field names which will be used by default to show certain fields as columns in the cms list view.
