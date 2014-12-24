@@ -13,15 +13,40 @@ For instance, MyModel.json could look like this:
 (My)Sql statement that represents the default ordering of this model in the cms.
 
 ## label
+Human-readable model name, which can contains spaces etc. If not configured, this will fall back to the model name.
+
 ## description
+Description of this model type to display to admins in the cms.
+
 ## route
+
+
 ## creatable
+Whether records of this data type can be created by admins in the cms.
+
 ## deletable
+Whether records of this data type are deletable by admins in the cms.
+
 ## quickAddable
+Whether this model is addable via a popin-window in the cms, containing a minimal set of required fields.
+
 ## visible
+Whether this model is visible by default in the cms main model menu.
+
 ## module
+By default, this is `default`. If set to `garp`, it will inherit the Garp model configuration of the same name.
+
 ## behaviors
+
 ## relations
+
 ## unique
+
 ## inputs
+The various fields, see separate chapter on this.
+
 ## listFields
+A list of field names which will be used by default to show certain fields as columns in the cms list view.
+
+## comment
+A comment field intended for developers. Here, you can elaborate on model specifics.
