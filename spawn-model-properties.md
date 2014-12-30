@@ -42,8 +42,6 @@ Model behaviors. See the separate chapter on [Spawn behaviors](spawn-behaviors).
 ## relations
 Model relations. See the separate chapter on [Spawn relations](spawn-relations).
 
-## unique
-
 ## inputs
 The various fields, see separate chapter on [Spawn input types](spawn-input-types).
 
