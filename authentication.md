@@ -10,5 +10,5 @@ Garp provides various authentication adapters, such as Facebook, LinkedIn and Tw
 For all of these you are responsible for creating apps at the respective social networks.
 
 - [Facebook](facebook-auth)
-- [Twitter](twitter-auth)
+- [Twitter](authentication-twitter)
 - [LinkedIn](authentication-linkedin)
