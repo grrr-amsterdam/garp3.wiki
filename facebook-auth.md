@@ -1,4 +1,4 @@
-## Facebook authentication
+# Facebook authentication
 
 An elaborate configuration (_note that only `class`, `appId`, `secret` and `mapping` are required_):
 
