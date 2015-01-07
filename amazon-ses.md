@@ -15,7 +15,7 @@ $mail->setBodyHtml('This would be the <strong>HTML version</strong>');
 $mail->setFrom(Zend_Registry::get('config')->amazon->ses->fromAddress);
 $mail->addTo('theguy@his-crib.compton');
 
-$mail->send(new App_Mail_Transport_AmazonSES(
+$mail->send(new Garp_Mail_Transport_AmazonSES(
 	array(
 		'accessKey' => Zend_Registry::get('config')->amazon->ses->accessKey,
 		'privateKey' => Zend_Registry::get('config')->amazon->ses->secretKey
