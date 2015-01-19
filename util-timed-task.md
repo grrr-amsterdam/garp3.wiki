@@ -15,7 +15,7 @@ You can format the time like this:
 
 ```php
 echo 'It took ' . $timedTask->getTime(Garp_Util_TimedTask::FORMAT_MINUTES) . ' minutes.';
-echo 'It took ' . $timedTask->getTime(Garp_Util_TimedTask::FORMATHOURS) . ' hours.';
+echo 'It took ' . $timedTask->getTime(Garp_Util_TimedTask::FORMAT_HOURS) . ' hours.';
 ```
 
 Note that `TimedTask` accepts anything you could normally pass to `call_user_func_array()`.
