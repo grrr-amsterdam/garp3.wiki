@@ -8,7 +8,7 @@ Garp provides a couple of ways to interact with the service.
 Garp offers `Garp_Mail_Transport_AmazonSes` to use in tandem with `Zend_Mail`. This is the preferred way of sending emails thru SES.
 
 ```php
-$mail = new Zend_Mail();
+$mail = new Zend_Mail('utf-8');
 $mail->setSubject('Hello there!');
 $mail->setBodyText('This would be the text version');
 $mail->setBodyHtml('This would be the <strong>HTML version</strong>');
