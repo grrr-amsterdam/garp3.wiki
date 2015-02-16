@@ -35,7 +35,8 @@ Interesting files
 Special window. parameters
 --------------------------
 
-- `window.WYSWIWYG_CSS_URL` Path to css file to use in wysiwig editor. Ideally this would only include those CSS definitions relevant to the content added with this editor. This is best added to cms-stylesheets.phtml (to keep it variable).
+- `window.WYSIWYG_CSS_URL` Path to css file to use in wysiwig editor. Ideally this would only include those CSS definitions relevant to the content added with this editor. This is best added to cms-stylesheets.phtml (to keep it variable). 
+For example: `window.WYSIWYG_CSS_URL = '<?php echo $this->assetUrl('cms-wysiwyg.css') ?>';`
 - `window.VIDEO_WIDTH` If this is defined, the garp plugin allows videos to be embedded. This is used in `Garp.videoTpl` to customize the placement of video embeds. This is defined in content/admin.phtml.
 
 Further configuration
