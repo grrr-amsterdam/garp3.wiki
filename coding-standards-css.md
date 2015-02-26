@@ -17,7 +17,7 @@
 - Breakpoints on a new line
 - Use tabs with a tabwidth of 4 spaces.
 - Use spaces if you want to align things.
-- Never more than one pair of open/close curly braces on a line
+- Never more than a single curly brace on a line
 
 **Incorrect**
 ```scss
