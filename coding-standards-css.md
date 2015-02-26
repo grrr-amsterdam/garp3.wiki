@@ -13,7 +13,7 @@
 - Selectors get their own line.
 - 100 characters line length, safe to ignore when needed (e.g. gradient syntax)
 - Values are preceded by a space (`display: block` not `display:block`)
-- Insert a space after a selector (`.selector { ... }`)
+- Insert a space after a selector (`.selector {`)
 - Breakpoints on a new line
 - Use tabs with a tabwidth of 4 spaces.
 - Use spaces if you want to align things.
