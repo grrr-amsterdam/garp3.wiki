@@ -10,8 +10,8 @@
 
 # Writing style
 - Write single line css, except when lines get above 80 characters. If this happens, split up css per block according to the blocks defined below underneath 'Property order'.
-- If you break to multiple lines, the first line is for the selector only.
-- 80 characters line length, safe to ignore when needed (e.g. gradient syntax)
+- Selectors get their own line.
+- 100 characters line length, safe to ignore when needed (e.g. gradient syntax)
 - Values are preceded by a space (`display: block` not `display:block`)
 - Insert a space after a selector (`.selector { ... }`)
 - Breakpoints on a new line
@@ -21,8 +21,7 @@
 
 **Incorrect**
 ```scss
-.element{ padding:20px;
-	@include bp-min($small){ padding:40px; }}
+.element{ padding:20px;	@include bp-min($small) { padding:40px; } }
 ```
 
 **Correct**
@@ -42,7 +41,6 @@
 - No abbreviations. Don't shorten 'image' to 'img' since there is no clear rule on common abbreviations.
 
 # Property order
-- Sass @extends
 - Positioning (z-index, position, float etc.)
 - Box model (box-sizing, display, width/height, margin, padding, border etc.)
 - Colors (background, color)
@@ -54,7 +52,7 @@
 
 ```scss
 .module--variation {
-	@extend %module; position: absolute; top: 50%; left: 50%;
+	position: absolute; top: 50%; left: 50%;
 	display: block; width: 200px; height: 200px; margin: -100px 0 0 -100px;
 	@include bp-min($small) {
 		width: 400px; margin-left: -100px;
@@ -127,10 +125,8 @@ If you need to tell the beer that it can't be higher than 200px because otherwis
 
 *When in doubt, split up the module*
 
-### Only use extend if you really have to, and never extend outside of a module.
-Do not use Sass' extend function across modules. This will couple them and thus styles will cascade. The goal of modular css is to prevent this and keep each module independent.
-
-Extends in general make your code more complex and can lead to code bloat if used incorrectly. Therefore refrain from extending as much as possible.
+### Do not use Sass @extend
+Using @extend quickly leads to bloated code and complex modules, and makes it tricky to determine where styles come from. Use the good old comma if selectors need the same styles.
 
 ### Nesting modules
 Nesting modules is allowed, for example:
@@ -217,7 +213,7 @@ Using multiple modifiers would lead to the styles for the modifiers becoming cou
 ```
 
 # States
-Your element might have states, such as 'active', or 'hidden'. State classes always start with `is-` and do not contain the module parents' name.
+Your element might have states, such as 'active', or 'hidden'. State classes always start with `is-` or and do not contain the module parents' name.
 
 *HTML*
 ```html
