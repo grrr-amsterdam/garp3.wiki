@@ -36,7 +36,8 @@
 
 # Naming things
 - Everything lowercase, always.
-- Multiple words are separated by a dash (e.g. `block-link`, not `block_link`)
+- Classes containing of multiple words are separated by a dash (e.g. `block-link`, not `block_link`)
+- Sass variables in camelCase (e.g. `$primaryColor`, not `$primary_color`)
 - Shortest name possible, while still being descriptive. So not `.picture`, but `.profile-picture`. Maybe even `.comment-author-profile-picture` if it's a huge project.
 - No abbreviations. Don't shorten 'image' to 'img' since there is no clear rule on common abbreviations.
 
