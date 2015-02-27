@@ -1,6 +1,32 @@
 # Authentication basics
 When you've built a new project using the Build command, authentication and ACL will be pretty much setup for you. The following are some short primers helping you in the configuration of these subjects.
 
+## Passwordless auth
+Garp uses _passwordless authentication_ by default (inspired by passwordless.net).  
+You configure passwordless auth using the following options:
+
+```
+auth.adapters.passwordless.class = "Passwordless"
+auth.adapters.passwordless.email_body_snippet_identifier = "passwordless login token email body"
+auth.adapters.passwordless.email_subject_snippet_identifier = "passwordless login token email subject"
+auth.adapters.passwordless.token_expires_in = "+30 minutes"
+auth.adapters.passwordless.email_transport_method = "Garp_Mail_Transport_AmazonSes"
+auth.adapters.passwordless.requesttoken_redirect_route = "auth_login_token_requested"
+auth.adapters.passwordless.email_transport_options.accessKey = "abcdef"
+auth.adapters.passwordless.email_transport_options.privateKey = "123456"
+```
+
+You can use any valid mail transport class, for instance `Zend_Mail_Transport_Sendmail`, but note that SES is probably the safest bet regarding spam flags.
+
+The FROM address is taken from any of the following configured values:
+
+```
+; (only checked when using SES)
+amazon.ses.fromAddress 
+auth.adapters.passwordless.email_from_address
+organization.email
+```
+
 ## Setting access rights
 To set permissions for controllers and routes, see [ACL](acl) — Authentication of routes.
 
