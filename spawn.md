@@ -23,16 +23,19 @@ This will create a MyModestModel model, since the file name defines the model na
 
 
 # Starting the Spawner
+## CLI
 Calling the Spawner on the command line:
 ```
 $ php garp/scripts/garp.php spawn
 ```
 
+## Providing context
 Calling the Spawner on a staging server, through SSH on the remote command line:
 ```
 $ php garp/scripts/garp.php spawn --e=staging
 ```
 
+## Batch mode
 Calling the Spawner from within a script context, without interactive prompt or semi graphic output:
 ```
 $ php garp/scripts/garp.php spawn -b --e=testing
