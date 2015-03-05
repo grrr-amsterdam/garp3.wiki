@@ -60,4 +60,4 @@ resources.router.routesFile.en = APPLICATION_PATH "/configs/routes_en.ini"
 
 ## Linking to the same page in a different language
 
-Coming soon.
+Coming "soon".
