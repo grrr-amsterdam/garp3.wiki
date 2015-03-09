@@ -27,6 +27,24 @@ auth.adapters.passwordless.email_from_address
 organization.email
 ```
 
+## Predefining user records
+With passwordless auth, the only piece of information you got out of the box is a user's email. This makes adding administrators slightly harder.
+
+This is why you can predefine user info in `auth.ini`:
+
+```
+; PREFILLED USER ACCOUNTS
+auth.users.0.first_name = "Hank"
+auth.users.0.last_name = "Jones"
+auth.users.0.role = "developer"
+auth.users.0.email = "hank@garp.com"
+```
+
+This is matched by email, and all columns that are not submitted with the new user are added to the new record.   
+In the above scenario: Hank Jones logs in for the first time, not having a user record. Upon submitting his email address `hank@garp.com` his info is found in the ini file and inserted along with his email.
+
+This also helps ensure teams of developers that all have a local database they're always added with the correct role.
+
 ## Setting access rights
 To set permissions for controllers and routes, see [ACL](acl) — Authentication of routes.
 
