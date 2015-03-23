@@ -45,3 +45,5 @@ Zend_Registry::get('CacheFrontend')->setOption('caching', true);
 // clear cache
 Garp_Cache_Manager::purge();
 ```
+
+Note that `Garp_Cache_Manager` respects the `caching` flag of the frontend. When it is set to `false`, `purge()` doesn't act at all. No `ClusterClearCache` jobs will be created.
