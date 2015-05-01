@@ -7,8 +7,6 @@ To start a Garp project on your machine, see the [Golem quickstart guide](http:/
 ## Core
 [Models](models)
 
-[Extended Model](extendedmodel)
-
 [Spawn](spawn) — Model generator
 
 [Routing](routing)
