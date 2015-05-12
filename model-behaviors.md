@@ -67,5 +67,6 @@ Writing custom core behaviors works exactly the same way as regular behaviors. T
 
 Core behaviors must be registered within Garp_Model_Db::init() in order to be used automatically.
 
-## Core behaviors
+## Garp behaviors
 [Weighable](model-behavior-weighable)
+[Youtubeable](model-behavior-youtubeable)
