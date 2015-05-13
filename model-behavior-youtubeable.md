@@ -20,8 +20,13 @@ What do you need to do to make this work?
 (make sure the `vendor` folder is not ignored in `.gitignore`!)
 
 3. Run `composer install` to grab the library
-4. [Get an API key from Google](https://developers.google.com/youtube/registering_an_application). Make sure to register for a *Server key*, since it will be used on the server.
-5. Add the API key to `app.ini`:
+4. Make sure Composer's autoload is included. Usually right below the inclusion of `init.php` in `index.php`: 
+```
+require_once("../garp/application/init.php");
+require_once('../vendor/autoload.php');
+```
+5. [Get an API key from Google](https://developers.google.com/youtube/registering_an_application). Make sure to register for a *Server key*, since it will be used on the server.
+6. Add the API key to `app.ini`:
 ```
 google.apiKey = "<your-key-here>"
 ```
