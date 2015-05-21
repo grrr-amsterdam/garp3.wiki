@@ -48,5 +48,12 @@ The various fields, see separate chapter on [Spawn input types](spawn-input-type
 ## listFields
 A list of field names which will be used by default to show certain fields as columns in the cms list view.
 
+## unique
+Use this to create a unique key consisting of multiple columns:
+
+```
+"unique": ["name", "foo", "bar"],
+```
+
 ## comment
 A comment field intended for developers. Here, you can elaborate on model specifics.
