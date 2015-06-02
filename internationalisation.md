@@ -1,6 +1,7 @@
 # How to internationalise a Garp app
 
 - In `core.ini`, change `resources.router.locale.enabled` to true.
+- In `core.ini`, make sure `resources.locale.force` is set to true.
 - Make sure `resources.frontController.params.locales` is an array with a couple of locales.
 - Make sure `resources.locale.default` is set to something.
 - Configure `resources.locale.translate.adapter` as `"Garp_I18n_Translate_Adapter_Snippet"`.
