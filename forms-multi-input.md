@@ -1,6 +1,5 @@
 ### Rendering a set of checkboxes
-```
-<?php
+```php
 $form->addElement('multicheckbox', 'rappers', array(
 	'label' => 'Pick your favorite rappers:',
 	'multiOptions' => array(
@@ -10,12 +9,10 @@ $form->addElement('multicheckbox', 'rappers', array(
 		'mf' => 'MF DOOM'
 	)
 ));
-?>
 ```
 
 ### Rendering a set of radiobuttons
-```
-<?php
+```php
 $form->addElement('radio', 'rappers', array(
 	'label' => 'Pick your favorite rapper:',
 	'multiOptions' => array(
@@ -25,12 +22,10 @@ $form->addElement('radio', 'rappers', array(
 		'mf' => 'MF DOOM'
 	)
 ));
-?>
 ```
 ### Setting  attributes on the labels of multi input elements
 For sets of radiobuttons or checkboxes, prefix any option in the array with "label_" to have it resolve to a label attribute:
-```
-<?php
+```php
 $form->addElement('radio', 'rappers', array(
 	'label' => 'Pick your favorite rapper:',
 	'multiOptions' => array(
@@ -41,9 +36,9 @@ $form->addElement('radio', 'rappers', array(
 	),
 	"label_class" => "radio-label"
 ));
-?>
 ```
 This will make the labels look like this: 
-```
+
+```html
 <label for="mf-field" class="radio-label"><input id="rappers-field-mf">MF DOOM</label>
 ```
