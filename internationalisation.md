@@ -61,4 +61,92 @@ resources.router.routesFile.en = APPLICATION_PATH "/configs/routes_en.ini"
 
 ## Linking to the same page in a different language
 
-Coming "soon".
+In other words, how to make a language switch? 
+
+```php
+foreach ($this->config()->resources->frontController->params->locales as $i => $altLang):
+  $urlParams = isset($this->alternateUrlParams[$altLang]) ?
+    $this->alternateUrlParams[$altLang] : array();
+
+  $alternateUrl = $this->fullUrl(
+    $this->i18n()->getAlternateUrl($altLang, $urlParams), false, true);
+
+  echo $this->htmlLink($alternateUrl, $altLang, array(
+    'rel' => 'alternate',
+    'hreflang' => $altLang
+  ));
+endforeach;
+```
+
+Let's break it up to see what this all means:
+
+```php
+foreach ($this->config()->resources->frontController->params->locales as $i => $altLang):
+```
+
+Loops over all available languages.
+
+```php
+$urlParams = isset($this->alternateUrlParams[$altLang]) ?
+    $this->alternateUrlParams[$altLang] : array();
+```
+Checks to see if `$this->alternateUrlParams` is provided and wether the current language has an index in there. More on this later.
+
+```php
+$alternateUrl = $this->fullUrl(
+  $this->i18n()->getAlternateUrl($altLang, $urlParams), false, true);
+```
+
+Get the current route in a different language.
+
+```php
+echo $this->htmlLink($alternateUrl, $altLang, array(
+  'rel' => 'alternate',
+  'hreflang' => $altLang
+));
+```
+
+Echo the link with some sensible attributes.
+
+### Route params
+
+Some alternate routes are easy. `/nl/over-ons` might become `/en/about-us`. We can just parse that from the routes file.   
+Other routes are more complicated, because the need params. These are the routes that are configured like this: `/blog/:slug`. That `:slug` bit is determined at runtime and it's therefore the responsibility of the developer to make sure to pass it from the controller to the view. In Dutch you might have `/nl/blog/hallo-wereld`, in English it would become `/en/blog/hello-world`. 
+
+To grab these alternate parameters you can use the controller helper `Garp_Controller_Helper_I18nAlternative`:
+
+```php
+// from controller
+$this->view->alternateUrlParams =
+  $this->_helper->I18nAlternative('BlogPost', 'blog_post_id', $row);
+```
+
+This expects three parameters: 
+
+1. The model name
+2. The foreign key from the i18n table to the base table
+3. The row that's viewed at the moment
+
+*Warning*: right now this helper only concerns itself with the `slug` column. If you need other parameters in your alternate route, this might need refactoring.
+
+The result of that call looks something like:
+
+```php
+Array
+(
+    [nl] => Array
+        (
+            [slug] => ff-c-blog
+        )
+
+    [en] => Array
+        (
+            [slug] => free-charging-for-fastned-founders-forever
+        )
+
+    [de] => Array
+        (
+            [slug] => ff-c-blog
+        )
+
+)```
