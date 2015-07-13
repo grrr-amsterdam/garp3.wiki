@@ -68,6 +68,10 @@ Whether this relationship can be edited in the cms
 Whether this relation is required. By default, only belongsTo relations are required. By setting this parameter to false, even belongsTo relations can be made optional, so that it can still benefit from cascading parent events (on delete and on change), as opposed to hasOne relations.
 Also, you can require a hasOne relation with this parameter. This results in a required CMS field, but an optional column from a database perspective.
 
+#### primary
+
+When `true`, foreign keys created from this relation will become the table's primary key.
+
 #### max
 
 
