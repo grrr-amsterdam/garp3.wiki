@@ -237,6 +237,8 @@ Right now a HABTM relation can only occur between max TWO models. You can cheat 
 
 Note that this will get you a semi-regular model, so it _will_ get an `id` column, as well as `created` and `modified` columns. But that's okay, it's a workable intersection model.  
 
+Conventionally this model should be prefixed by an underscore, to match the automatically generated binding tables.
+
 Future improvements would include allowing a `via` property of a relation, to specify a third (or nth) model(s) to be included in the intersection.
 
 ## Meta properties
