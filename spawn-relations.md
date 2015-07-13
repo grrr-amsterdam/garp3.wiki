@@ -197,6 +197,48 @@ this.addColumn({
 });
 ``
 
+## Three-way many-to-many relationships
+
+An example of such a relation:
+
+A geographical `ZipcodeArea` gets a `Discount` at the pizza place, but the discount varies on a `Year`ly basis.
+
+A theoretical intersection table looks like this:
+
+```
+zipcode_area_id INT NOT NULL,
+discount_id INT NOT NULL,
+year_id INT NOT NULL,
+PRIMARY(zipcode_area_id, discount_id, year_id)
+```
+
+Right now a HABTM relation can only occur between max TWO models. You can cheat the system by creating a regular model that acts as the bindingModel:
+
+```
+{
+  "listFields": ["zipcode_area_id"]
+  "inputs": {},
+  "relations": {
+    "ZipCodeArea": {
+      "type": "hasOne",
+      "primary": true
+    },
+    "Discount": {
+      "type": "hasOne",
+      "primary": true
+    },
+    "Year": {
+      "type": "hasOne",
+      "primary": true
+    }
+  }
+}
+```
+
+Note that this will get you a semi-regular model, so it _will_ get an `id` column, as well as `created` and `modified` columns. But that's okay, it's a workable intersection model.  
+
+Future improvements would include allowing a `via` property of a relation, to specify a third (or nth) model(s) to be included in the intersection.
+
 ## Meta properties
 Next to inputs and behaviors, a model can also be fitted with some optional meta properties in a Spawner model configuration.
 
