@@ -19,7 +19,13 @@ Human-readable model name, which can contains spaces etc. If not configured, thi
 Description of this model type to display to admins in the cms.
 
 ## route
+When configured, a Preview button will be automatically added to the CMS form.    
+It's recommended to use named route, so in the case of:
+```
+routes.blog_view.route = "/blog/post/:slug"
+```
 
+You would configure `blog_view` as the value for route. Note that Javascript will try to replace any `:variable` bit with a model value of the same name.
 
 ## creatable
 Whether records of this data type can be created by admins in the cms.
