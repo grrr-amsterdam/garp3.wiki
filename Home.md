@@ -49,3 +49,5 @@ To start a Garp project on your machine, see the [Golem quickstart guide](http:/
 [Coding standards](coding-standards)
 
 [Changelist](changelist)
+
+[Troubleshooting](troubleshooting)
