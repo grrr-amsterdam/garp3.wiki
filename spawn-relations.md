@@ -62,6 +62,15 @@ true
 
 Whether this relationship can be edited in the cms
 
+#### visible
+true
+
+Wether this relation is visible in the CMS
+
+#### info
+
+A human-friendly explanation or note to accompany this field in the cms
+
 #### required
 
 
