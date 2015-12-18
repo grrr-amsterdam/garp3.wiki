@@ -10,21 +10,7 @@ auth.adapters.passwordless.class = "Passwordless"
 auth.adapters.passwordless.email_body_snippet_identifier = "passwordless login token email body"
 auth.adapters.passwordless.email_subject_snippet_identifier = "passwordless login token email subject"
 auth.adapters.passwordless.token_expires_in = "+30 minutes"
-auth.adapters.passwordless.email_transport_method = "Garp_Mail_Transport_AmazonSes"
 auth.adapters.passwordless.requesttoken_redirect_route = "auth_login_token_requested"
-auth.adapters.passwordless.email_transport_options.accessKey = "abcdef"
-auth.adapters.passwordless.email_transport_options.privateKey = "123456"
-```
-
-You can use any valid mail transport class, for instance `Zend_Mail_Transport_Sendmail`, but note that SES is probably the safest bet regarding spam flags.
-
-The FROM address is taken from any of the following configured values:
-
-```
-; (only checked when using SES)
-amazon.ses.fromAddress 
-auth.adapters.passwordless.email_from_address
-organization.email
 ```
 
 ## Predefining user records
@@ -106,6 +92,9 @@ auth.forgotpassword.activation_code_expires_in = "+2 days"
 auth.forgotpassword.email_snippet_identifier = "forgot password email"
 auth.forgotpassword.email_snippet_column = "text"
 auth.forgotpassword.email_subject = "forgot password email subject"
+auth.forgotpassword.success_message = "forgot password success message"
+auth.forgotpassword.failure_message = "forgot password failure message"
+
 
 ; RESET PASSWORD
 auth.resetpassword.module = "default"
