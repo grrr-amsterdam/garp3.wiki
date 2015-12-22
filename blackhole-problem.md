@@ -8,7 +8,7 @@ The filename used to be `Blackhole.php` however, because this is where `Zend_Cac
 
 ## The new solution
 
-First of all: fix the filename. It should match the class and thus be named `BlackHole.php`.  
+First of all: fix the filename. It should match the class and thus be named `BlackHole.php`. Git might not see the change on a Mac. To force git into registering the filename change you can use `git mv -f Blackhole.php BlackHole.php`.  
 Then: `Zend_Cache` mangles the name. If you give it `BlackHole`, it will "normalize" to `Blackhole`. Very clever, you little shit.  
 It turns out this is fixable by using `Black-Hole` or `Black_Hole`, so make sure that's what is used.
 
