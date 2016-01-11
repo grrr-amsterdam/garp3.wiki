@@ -44,7 +44,7 @@ The $filename is just that; the filename to the image, not including a host or p
 Use the image helper to retrieve the url of a static image. You can use this from within a view or partial:
 ```
 <?php
-echo $this->image()->getUrl($filename);
+echo $this->image()->getStaticUrl($filename);
 ?>
 ```
 The $filename is just that; the filename to the image, not including a host or path.
