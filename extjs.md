@@ -225,5 +225,29 @@ var eventRelPanel = this.getRelationPanel('Event');
 eventRelPanel.title = eventRelPanel.tabTip = 'Related events';
 ```
 
+## Add a virtual column
 
+Your backend could return an unknown column that is for instance an expression.  
+Something like a count, or concatenated value. In the extended model, just add a column with a matching `dataIndex` to include the value in the `gridPanel`.
+
+```
+this.insertColumn(0, {
+  dataIndex: 'donation_count',
+  visible: true,
+  sortable: true,
+  searchable: false,
+  header: __('Aantal donaties')
+});
+```
+
+## Interesting files
+
+`garp.datatype.js`
+Contains blueprint for all datatypes. `getField()`, `getRelationPanel()` – all those functions are there if you want to refactor or inspect them.
+ 
+`garp.relationpanel.js`
+Class for relationPanels
+ 
+`garp.createrelatewindow.js`
+Class for quick-creating records (From relationPanels and relationFields).
 
