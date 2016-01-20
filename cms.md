@@ -11,3 +11,6 @@ The order of the menu items is set in `models.phtml`, which is located in the ro
 
 ## CKEditor
 [CKEditor](ckeditor)
+
+## ExtJS
+[See also these general ExtJS notes](extjs)
