@@ -45,6 +45,8 @@ To start a Garp project on your machine, see the [Golem quickstart guide](http:/
 
 [Vimeo](vimeo)
 
+[ExtJS](extjs)
+
 ## Meta
 [Coding standards](coding-standards)
 
