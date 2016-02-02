@@ -4,7 +4,7 @@
 - In `core.ini`, make sure `resources.locale.force` is set to true.
 - Make sure `resources.frontController.params.locales` is an array with a couple of locales.
 - Make sure `resources.locale.default` is set to something.
-- Configure snippet model to have i18n fields (look at Melkweg for an example).
+- Configure snippet model to have i18n fields (look at Melkweg for an example) and run a `g spawn`.
 - Configure `resources.locale.translate.adapter` as `"Garp_I18n_Translate_Adapter_Snippet"`.
 - Run `g snippet storeI18nStrings`. This takes all the strings from the file-based i18n store (e.g. `garp/application/data/i18n/nl.php`) and stores them as snippets. You might want to pass `--editable=0` if you don't want to burden the admins with these snippets in the CMS. They're mostly system messages and CMS strings so it's not entirely crazy to leave them out.
 (note: this does not populate `snippets.ini`. Harmen is sorta working on that)
