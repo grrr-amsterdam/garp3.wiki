@@ -99,7 +99,7 @@ In the file `_event.scss`, all selectors should start with `.event`. Using other
 ### Dividing up modules
 If you find that there is a module inside another module which can be **independently re-used**, refactor it to its own module. Let's say you have a glass of beer. Instead of having the beer as a child of the glass, it's much better to have the beer as a separate module. That way you can re-use it, say in a pitcher instead of the glass.
 
-If you need to tell the beer that it can't be higher than 200px because otherwise it will spill over, you can create a `glass__contents` child and apply the styling to that. This way, if you later swap the beer for milk, the milk will adhere to the same rule. Whereas if you put the beer in a pitcher, it's not restricted to the 200px limit.
+If you need to tell the beer that it can't be higher than 200px because otherwise it will spill over, you can create a `glass__contents` child and apply the styling to that. This way, if you later swap the beer for milk, the milk will adhere to the same rule. And if you decide to put the beer in a pitcher, it's not restricted to the 200px limit.
 
 **Incorrect**
 ```html
