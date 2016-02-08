@@ -39,8 +39,9 @@
 - No abbreviations. Don't shorten 'image' to 'img' since there is no clear rule on common abbreviations.
 
 # Property order
+- Visibility (visibility, opacity, overflow)
 - Positioning (z-index, position, float etc.)
-- Box model (box-sizing, display, width/height, margin, padding, border etc.)
+- Box model (box-sizing, display, flex, width/height, margin, padding, border etc.)
 - Colors (background, color)
 - Fonts (font-family, line-height, text-decoration etc.)
 - Transitions and transforms
@@ -48,13 +49,12 @@
 
 **Example**
 
-```scss
-.module--variation {
+```css
+.module {
+	opacity: 0.5;
 	position: absolute; top: 50%; left: 50%;
-	display: block; width: 200px; height: 200px; margin: -100px 0 0 -100px;
-	@include bp-min($small) {
-		width: 400px; margin-left: -100px;
-	}
+	display: block; width: 200px; height: 200px; 
+	margin: -100px 0 0 -100px; padding: 10px;
 }
 ```
 
