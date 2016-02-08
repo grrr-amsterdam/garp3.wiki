@@ -139,7 +139,7 @@ Nesting modules is allowed, for example:
 
 *Please adhere to these rules:*
 - Neither module name can appear in the file of the other module (see 'Every selector in a module should start with the module name' above).
-- The outer module controls positioning. If you have a button in the top right corner of an image, setting the position inside the button module will prevent its reuse elsewhere. Create an image__button or image__anchor selector to control positioning.
+- The outer module controls positioning. If you have a button in the top right corner of an image, setting the position inside the button module will prevent its reuse elsewhere. Create an `.image__button` selector to control positioning.
 
 # BEM (Block Element Modifier)
 BEM–meaning block, element, modifier–is a front-end naming methodology thought up by the guys at [Yandex](http://www.yandex.ru/). It is a smart way of naming your CSS classes to give them more transparency and meaning to other developers. They are far more strict and informative, which makes the BEM naming convention ideal for teams of developers on larger projects that might last a while.
@@ -194,24 +194,24 @@ Do not write nested selectors like so:
 ```
 
 ### Only use a single modifier per selector
-Using multiple modifiers would lead to the styles for the modifiers becoming coupled, and thus imply that they have a relationship with each other. If this is the case, they should be refactored to a single joined modifier. If this is not the case, use two separate classes in your html.
+Using multiple modifiers would lead to the styles for the modifiers becoming coupled, and thus imply that they have a relationship with each other. If this is the case, they should be refactored to a single modifier. If this is not the case, use two separate classes in your html.
 
 **Incorrect**
 ```html
-  <figure class="event__image--tall--indented">
+  <figure class="event-image--tall--indented">
     ...
   </figure>
 ```
 
 **Correct**
 ```html
-  <figure class="event__image--tall event__image--indented">
+  <figure class="event0-image--tall event-image--indented">
     ...
   </figure>
 ```
 
 # States
-Your element might have states, such as 'active', or 'hidden'. State classes always start with `is-` or `has-` and do not contain the module parents' name.
+Your element might have states, such as 'active', or 'hidden'. State classes always start with `is-...` or `has-...` and do not contain the module parents' name.
 
 *HTML*
 ```html
