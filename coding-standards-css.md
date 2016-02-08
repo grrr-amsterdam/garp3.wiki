@@ -214,17 +214,11 @@ Using multiple modifiers would lead to the styles for the modifiers becoming cou
 ```
 
 # States
-Your element might have states, such as 'active', or 'hidden'. State classes always start with `is-` or and do not contain the module parents' name.
+Your element might have states, such as 'active', or 'hidden'. State classes always start with `is-` or `has-` and do not contain the module parents' name.
 
 *HTML*
 ```html
 <div class="lightbox is-active">...</div>
-```
-
-*CSS*
-```css
-.lightbox { display: none; width: 80%; height: 80%; box-shadow: 0 0 10px rgba(0,0,0,0.5); }
-.lightbox.is-active { display: block; }
 ```
 
 
