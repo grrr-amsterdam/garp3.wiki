@@ -11,7 +11,7 @@
 # Writing style
 - Write single line css, except when lines get above 80 characters. If this happens, split up css per block according to the blocks defined below underneath 'Property order'.
 - Selectors get their own line.
-- 100 characters line length, safe to ignore when needed (e.g. gradient syntax)
+- 80 characters line length, safe to ignore when needed (e.g. gradient syntax)
 - Values are preceded by a space (`display: block` not `display:block`)
 - Insert a space after a selector (`.selector {`)
 - Breakpoints on a new line
