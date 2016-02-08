@@ -21,16 +21,13 @@
 
 **Incorrect**
 ```scss
-.element{ padding:20px;	@include bp-min($small) { padding:40px; } }
+.element{ padding:20px; }
 ```
 
 **Correct**
-```scss
+```css
 .element {
 	padding: 20px;
-	@include bp-min($small) { 
-		padding: 40px;
-	}
 }
 ```
 
