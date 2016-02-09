@@ -68,6 +68,8 @@ If you have a module called `.event`, there should be a corresponding `_event.sc
 ### Every selector in a module should start with the module name.
 In the file `_event.scss`, all selectors should start with `.event`. Using other module selectors would prevent you from swapping out that module for another one at a later time.
 
+The one exception to this rule is selectors for [state classes](#states).
+
 **Incorrect**
 ```html
   <ul class="block-list">
