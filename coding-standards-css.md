@@ -139,7 +139,7 @@ Nesting modules is allowed, for example:
 
 *Please adhere to these rules:*
 - Neither module name can appear in the file of the other module (see 'Every selector in a module should start with the module name' above).
-- The outer module controls positioning. If you have a button in the top right corner of an image, setting the position inside the button module will prevent its reuse elsewhere. Create an `.image__button` selector to control positioning.
+- The outer module controls positioning. If you have a button in the top right corner of an `.box`, setting the position inside the `.button` module will prevent the reuse of `.button` elsewhere. Create a `.box__button` selector to control positioning.
 
 # BEM (Block Element Modifier)
 BEM–meaning block, element, modifier–is a front-end naming methodology thought up by the guys at [Yandex](http://www.yandex.ru/). It is a smart way of naming your CSS classes to give them more transparency and meaning to other developers. They are far more strict and informative, which makes the BEM naming convention ideal for teams of developers on larger projects that might last a while.
