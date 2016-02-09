@@ -215,9 +215,12 @@ Using multiple modifiers would lead to the styles for the modifiers becoming cou
 # States
 Your element might have states, such as 'active', or 'hidden'. State classes always start with `is-...` or `has-...` and do not contain the module parents' name.
 
+When appropriate, use ARIA states as styling hooks while improving the accessibility at the same time (e.g. `aria-expanded="true"`).
+
 *HTML*
 ```html
 <div class="lightbox is-active">...</div>
+<div class="more-info" aria-expanded="true">...</div>
 ```
 
 
