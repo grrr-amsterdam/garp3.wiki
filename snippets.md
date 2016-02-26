@@ -44,7 +44,7 @@ g snippet create --overwrite
 A conventional method of interpolating runtime variables in snippets is the following:
 
 ```php
-// snippet = "Welcome %USERNAME%, have %TYPE_OF_DAY% day!"
+// snippet = "Welcome %USERNAME%, have a %TYPE_OF_DAY% day!"
 echo $this->snippet('welcome message', null, array(
   'variables' => array(
     'USERNAME' => 'Henk',
