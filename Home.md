@@ -48,6 +48,8 @@ To start a Garp project on your machine, see the [Golem quickstart guide](http:/
 [ExtJS](extjs)
 
 ## Meta
+[Migrating to Composer package](garp-composer)
+
 [Coding standards](coding-standards)
 
 [Changelist](changelist)
