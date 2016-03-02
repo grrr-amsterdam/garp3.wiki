@@ -15,6 +15,16 @@ You have to manually delete the `garp` directory from the root of your project. 
 
 *Note*: Composer can be a bit whiney sometimes and you might want to add `"minimum-stability": "dev"` to the host project's `composer.json`.
 
+### Some important things to consider
+
+The migration script fixes _known references to garp in the old location_. For instance the inclusion of `init.php` in `public/index.php` or the inclusion of Garp's routes file in `application/configs/routes.ini`.   
+If your project references `/garp` in a non-traditional way you will have to change it manually to reference `/vendor/grrr-amsterdam/garp3`.  
+
+One known place that you probably have to update by hand that just can't be done with a migration script is the cron job on your project's servers.
+
+:exclamation: Make sure you go into the server and fix the cronjobs after migrating Garp!
+
+
 ## Making changes
 
 Changes to Garp are no longer pushed from a host project (git subtree style), but should be made directly to the Garp3 repo. 
