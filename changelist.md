@@ -14,12 +14,13 @@ This changes Garp a lot in that it has be able to stand on its own when tested f
 That should be your step 1 in upgrading.
 Secondly:
 
-### Update `composer.json` in the host project to autoload its own `App_` namespace
+- Update `composer.json` in the host project to autoload its own `App_` and `Model_` namespaces.
 
 ```
     "autoload": {
         "psr-0": {
-            "App_": "library/"
+            "App_": "library/",
+            "Model_": "application/modules/default/"
         }
     }
 ```
@@ -54,6 +55,7 @@ $mem = new Garp_Util_Memory();
 $mem->useHighMemory();
 ```
 
+- Rename `application/modules/default/models` to `application/modules/default/Model` (to support `psr-0` style autoloading).
 
 ## Versie 3.7
 Alle tabellen worden vanaf deze versie in lowercase gegenereerd. 
