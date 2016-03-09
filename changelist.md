@@ -27,7 +27,7 @@ Secondly:
 
 `Garp_Loader` is *deprecated* in favor of Composer's autoloader.
 
-### Create `tests/TestHelper.php`
+- Create `tests/TestHelper.php`
 
 ```
 <?php
