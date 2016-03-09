@@ -1,7 +1,58 @@
 # Changelist Garp 3
-Hierin houden we de refactoring bij die backwards compatibility breekt.
+Here we keep track backward-incompatible refactoring.
 
-Voor elke (noodzakelijke) backward compatibility brekende Garp update maken we een nieuwe branch aan, met een opgehoogd minor versienummer.
+For every (necessary) backward-incompatible Garp update we create a new tag, with an incremented minor version number.
+
+(not entirely semver-compatible, we know, but historically more compatible with how we came to Garp version 3 in the first place)
+
+## Version 3.8
+Garp moved to a Composer package.   
+This changes Garp a lot in that it has be able to stand on its own when tested for instance. A lot of unit tests broke because they relied on Garp being part of a bigger project. These tests have been moved out of Garp (conceptually you could say they're integration tests) and into a Garp sandbox project.
+
+[To migrate to Garp composer version, see the accompanying wiki article.](garp-composer)
+
+That should be your step 1 in upgrading.
+Secondly:
+
+### Update `composer.json` in the host project to autoload its own `App_` namespace
+
+```
+    "autoload": {
+        "psr-0": {
+            "App_": "library/"
+        }
+    }
+```
+
+`Garp_Loader` is *deprecated* in favor of Composer's autoloader.
+
+### Create `tests/TestHelper.php`
+
+```
+<?php
+date_default_timezone_set('Europe/Amsterdam');
+define('APPLICATION_ENV', 'testing');
+define('BASE_PATH', realpath(dirname(__FILE__) . '/..'));
+
+error_reporting(-1);
+ini_set('log_errors', 0);
+ini_set('display_startup_errors', 1);
+ini_set('display_errors', 'stderr');
+
+$garpRoot = BASE_PATH . '/vendor/grrr-amsterdam/garp3';
+require_once $garpRoot . '/application/init.php';
+
+$application = new Garp_Application(
+	APPLICATION_ENV,
+	APPLICATION_PATH . '/configs/application.ini'
+);
+
+$application->bootstrap();
+Zend_Registry::set('application', $application);
+
+$mem = new Garp_Util_Memory();
+$mem->useHighMemory();
+```
 
 
 ## Versie 3.7
