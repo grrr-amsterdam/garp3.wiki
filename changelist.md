@@ -56,6 +56,8 @@ $mem->useHighMemory();
 ```
 
 - Rename `application/modules/default/models` to `application/modules/default/Model` (to support `psr-0` style autoloading).
+- Run `g models migrateGarpModels`. Garp models have moved from the `G_Model_` namespace to the `Garp_Model_Db_` namespace. Make sure your project doesn't reference the former still.
+
 
 ## Versie 3.7
 Alle tabellen worden vanaf deze versie in lowercase gegenereerd. 
