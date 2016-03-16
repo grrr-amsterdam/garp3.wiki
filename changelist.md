@@ -57,6 +57,7 @@ $mem->useHighMemory();
 
 - Rename `application/modules/default/models` to `application/modules/default/Model` (to support `psr-0` style autoloading).
 - Run `g models migrateGarpModels`. Garp models have moved from the `G_Model_` namespace to the `Garp_Model_Db_` namespace. Make sure your project doesn't reference the former still.
+It's possible your `AuthLocal` model is not correctly configured to extend from Garp. Make sure `"module": "garp"` is in `AuthLocal.json` and its extended model extends from `Garp_Model_Db_AuthLocal`.
 
 
 ## Versie 3.7
