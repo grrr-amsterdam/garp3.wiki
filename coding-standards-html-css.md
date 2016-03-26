@@ -14,7 +14,7 @@ Author: Mattijs Bliek
 - Selectors are followed by a space.
 - Selectors should be lowercase
 - Sass variables should be camelCase
-- Use (BEM)[http://csswizardry.com/2013/01/mindbemding-getting-your-head-round-bem-syntax/] writing style.
+- Use [BEM](http://csswizardry.com/2013/01/mindbemding-getting-your-head-round-bem-syntax/) writing style.
 - Shortest name possible, while still being descriptive. So not `.picture`, but `.profile-picture` or `.user-profile-picture`.
 - No abbreviations. Don't shorten 'image' to 'img' since there is no clear rule on common abbreviations.
 
