@@ -4,4 +4,4 @@
 
 [PHP coding standards](coding-standards-php)
 
-[CSS coding standards](coding-standards-css)
+[HTML/CSS coding standards](coding-standards-html-css)
