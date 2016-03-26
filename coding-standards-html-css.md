@@ -6,7 +6,7 @@ Author: Mattijs Bliek
 
 - Use tabs with a tabwidth of 4 spaces.
 - Use spaces if you want to align things.
-- Write single line css
+- Write single line CSS
 - Limit your lines to 80 characters. If you need to split up lines, bundle related properties.
 - Each selectors on it's own line.
 - Media queries get their own line.
@@ -32,9 +32,9 @@ While not enforced by linting, finding properties is easier when they're always 
 - `Various (box-shadow etc.)`
 
 
-### Never use IDs in CSS, ever
+### IDs in CSS
 
-They have no advantage over classes (anything you can do with an ID, you can do with a class), they cannot be reused, and their specificity is way, way too high. Even an infinite number of chained classes will not trump the specificity of one ID.
+Never use IDs in CSS. Ever. They have no advantage over classes (anything you can do with an ID, you can do with a class), they cannot be reused, and their specificity is way, way too high. Even an infinite number of chained classes will not trump the specificity of one ID.
 
 
 ### Nesting
@@ -79,15 +79,29 @@ Also never nest elements within each other when using Sass. This leads to code t
 }
 ```
 
+Nesting modules in HTML is allowed and even encouraged.
 
-### Qualifying selectors
+```html
+  <div class="glass">
+    <div class="glass__contents beer">
+    ...
+    </div>
+  </div>
+```
 
-Do not qualify selectors unless you have a compelling reason to do so. If `.nav {}` will work, do not use `ul.nav {};` to do so would limit the places you can use the .nav class, but it also increases the specificity of the selector, again, with no real gain.
+
+### Sass @extend
+
+Using the extend function in Sass, PostCSS or other tools quickly leads to bloated code and complex modules. It also makes it tricky to determine where styles come from. Use the good old comma, or a mixin where appropriate, if selectors need the same styles.
 
 
-### Increasing specificity
+### Specificity and order
 
-If you have to increase specificity, double the class name. For example: `.button.button` is twice as specific as `.button`. If you feel a bit dirty doing this consider it a good sign.
+Do not rely on import order, modules will be imported alphabetically.
+
+Do not qualify selectors unless you have a compelling reason to do so. If `.nav {}` will work, do not use `ul.nav {};`. To do so would limit the places you can use the .nav class and increase the specificity of the selector.
+
+If you have to increase specificity, double the class name. For example: `.button.button` is twice as specific as `.button`. When resorting to this, document why it's necessary.
 
 
 ### JavaScript hooks
@@ -101,16 +115,13 @@ Never couple JavaScript and CSS. If you need a class as an anchor for your javas
 ````
 
 
-### Separate file for each module
+### Modularity
 
-If you have a module called `.event`, there should be a corresponding `event.css` (of Sass equivalent) file.
+If you have a module called `.event`, there should be a corresponding `event.css` (of Sass equivalent) file. Preferably, there should also be an HTML file to match.
 
+In the file `event.css`, all selectors should start with `.event`. Using other module selectors makes the modules dependant on each other and no longer modular.
 
-### Do not mix selectors from different modules
-
-In the file `event.css`, all selectors should start with `.event`. Using other module selectors would prevent you from swapping out that module for another one at a later time.
-
-The one exception to this rule is selectors for [state classes](#states).
+The one exception to this rule is selectors for [state classes](#states), which can be used throughout your application.
 
 ```css
 /* bad */
@@ -135,29 +146,9 @@ The one exception to this rule is selectors for [state classes](#states).
 ```
 
 
-### Keep modules small
-
 If you find that there is a part of a module which can be independently re-used, refactor it to its own module. The more styles put together in a module, the harder to maintain it becomes.
 
 When in doubt, split up the module.
-
-
-### Do not use extend
-
-Using the extend function in Sass, PostCSS or other tools quickly leads to bloated code and complex modules. It also makes it tricky to determine where styles come from. Use the good old comma, or a mixin where appropriate, if selectors need the same styles.
-
-
-### Nesting modules in html
-
-Nesting modules is allowed.
-
-```html
-  <div class="glass">
-    <div class="glass__contents beer">
-    ...
-    </div>
-  </div>
-```
 
 
 ### States
@@ -167,7 +158,7 @@ Your element might have states, such as 'active', or 'hidden'. State classes alw
 Prefer ARIA attributes whenever possible. As they provide a styling hooks while improving the accessibility at the same time (e.g. `aria-expanded="true"`).
 
 
-### Document your code
+### Documentation
 
 If you have to write code that might seem odd or out of place to other developers, always provide a comment to explain why that code is there.
 
