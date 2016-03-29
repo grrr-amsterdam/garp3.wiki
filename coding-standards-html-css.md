@@ -8,7 +8,7 @@ Author: Mattijs Bliek
 - Use spaces if you want to align things.
 - Write single line CSS
 - Limit your lines to 80 characters. If you need to split up lines, bundle related properties.
-- Each selectors on it's own line.
+- Each selector's on its own line.
 - Media queries get their own line.
 - Values are preceded by a space.
 - Selectors are followed by a space.
