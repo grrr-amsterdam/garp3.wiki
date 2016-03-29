@@ -163,7 +163,7 @@ Prefer ARIA attributes whenever possible. As they provide a styling hooks while 
 If you have to write code that might seem odd or out of place to other developers, always provide a comment to explain why that code is there.
 
 Some examples of where comments are a necessity:
-- When using magic numbers
+- When using magic numbers (in fact, try to always use Sass variables instead of magic numbers. It makes them easier to reason about, re-use and use in calculations)
 - When qualifying elements
 - When using `!important`
 - When increasing specificity by doubling a selector
