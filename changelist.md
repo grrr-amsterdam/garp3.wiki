@@ -29,7 +29,7 @@ Secondly:
 
 - Create `tests/TestHelper.php`
 
-```
+```php
 <?php
 date_default_timezone_set('Europe/Amsterdam');
 define('APPLICATION_ENV', 'testing');
