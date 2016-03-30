@@ -9,6 +9,8 @@ For every (necessary) backward-incompatible Garp update we create a new tag, wit
 Garp moved to a Composer package.   
 This changes Garp a lot in that it has be able to stand on its own when tested for instance. A lot of unit tests broke because they relied on Garp being part of a bigger project. These tests have been moved out of Garp (conceptually you could say they're integration tests) and into a Garp sandbox project.
 
+Make sure you update Golem before updating Garp!
+
 [To migrate to Garp composer version, see the accompanying wiki article.](garp-composer)
 
 That should be your step 1 in upgrading. Just make sure you require `^3.8.0`. Run `composer update` to install.   
