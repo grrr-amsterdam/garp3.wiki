@@ -11,7 +11,7 @@ This changes Garp a lot in that it has be able to stand on its own when tested f
 
 [To migrate to Garp composer version, see the accompanying wiki article.](garp-composer)
 
-That should be your step 1 in upgrading.
+That should be your step 1 in upgrading. Just make sure you require `^3.8.0`. Run `composer update` to install.   
 Secondly:
 
 - Update `composer.json` in the host project to autoload its own `App_` and `Model_` namespaces.
