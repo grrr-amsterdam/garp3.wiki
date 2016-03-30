@@ -22,6 +22,7 @@ Secondly:
     "autoload": {
         "psr-0": {
             "App_": "library/",
+            "Golem_": "library/",
             "Model_": "application/modules/default/"
         }
     }
