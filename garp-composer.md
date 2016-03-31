@@ -15,6 +15,9 @@ You have to manually delete the `garp` directory from the root of your project. 
 
 *Note*: Composer can be a bit whiney sometimes and you might want to add `"minimum-stability": "dev"` to the host project's `composer.json`.
 
+Also, historically `google/apiclient` might be a dependency in the host project. Its version might conflict with Garp's dependent version, but you can safely remove it.
+
+
 ### Some important things to consider
 
 The migration script fixes _known references to garp in the old location_. For instance the inclusion of `init.php` in `public/index.php` or the inclusion of Garp's routes file in `application/configs/routes.ini`.   
