@@ -33,7 +33,9 @@ Setting the maxLength to 124 or less will result in a limited, single-line input
 
 
 ### html
-An ‘html’ type input field contains formatted text, and if its rich property is true (default), also inline images, videos, lists and custom embeds.
+An ‘html’ type input field contains formatted text. If its rich property is true (default), also inline images, videos, lists and custom embeds.
+
+This will render an old-style rich text editor. We also support the recommended CKEditor. In that case, specify `"wysiwyg": true` or `"wysiwyg: "rich"`. [For more info, look here.](ckeditor)
 
 The boolean rich parameter indicates whether this field has fancy formatting features enabled in the cms:
 ```
