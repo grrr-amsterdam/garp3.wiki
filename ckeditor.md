@@ -7,7 +7,12 @@ The CKEditor can only be used with fields with type `html`. By default these sti
 
 - if `$field->wysiwyg` is not set or is set to `false`. The 'old' rich text editor will be used.
 - If `$field->wysiwyg` is set to `true` the CKEditor will be shown without the image and video browser.
-- If `$field->wysiwyg` is set to `rich` the CKEditor will be shown with the image browser. The video browser will also be added, but only when `window.VIDEO_WIDTH` is defined.
+- If `$field->wysiwyg` is set to `rich` the CKEditor will be shown with the image browser. The video browser will also be added, but only when `window.VIDEO_WIDTH` is defined. This can be done by configuring the following in `assets.ini`:
+
+```
+video.template.w = 740
+video.template.h = 462
+```
 
 **Example:**
 
