@@ -17,6 +17,7 @@ What do you need to do to make this work?
   "google/apiclient": "1.0.*@beta"
 }
 ```
+*Note: no longer required if Garp is a requirement in your project*  
 (make sure the `vendor` folder is not ignored in `.gitignore`!)
 
 3. Run `composer install` to grab the library
