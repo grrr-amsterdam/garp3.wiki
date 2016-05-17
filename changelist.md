@@ -16,6 +16,8 @@ A CLI command is provided for this purpose:
 g i18n populateLocalizedRecords
 ```
 
+Note that the process reads every multilingual record in your project and migrates its content to the accompanying record in every other language. It might take a long time to finish.
+
 That's it! You're done. ☕ 
 
 ## Version 3.8
