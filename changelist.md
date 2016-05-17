@@ -7,7 +7,7 @@ For every (necessary) backward-incompatible Garp update we create a new tag, wit
 
 ## Version 3.9
 
-Translatable behavior has been refactored. (Commit: https://github.com/grrr-amsterdam/garp3/commit/4d200b62d5d70f8b0a08499e683d10c47baaf6ef)
+Translatable behavior has been refactored. (See commit https://github.com/grrr-amsterdam/garp3/commit/4d200b62d5d70f8b0a08499e683d10c47baaf6ef)
 
 Because of this change, the database of multilingual projects needs an update. The fallback system is gone, so data needs to be migrated from the default language to all others.   
 A CLI command is provided for this purpose:
