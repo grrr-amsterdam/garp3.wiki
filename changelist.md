@@ -5,6 +5,19 @@ For every (necessary) backward-incompatible Garp update we create a new tag, wit
 
 (not entirely semver-compatible, we know, but historically more compatible with how we came to Garp version 3 in the first place)
 
+## Version 3.9
+
+Translatable behavior has been refactored. (Commit: https://github.com/grrr-amsterdam/garp3/commit/4d200b62d5d70f8b0a08499e683d10c47baaf6ef)
+
+Because of this change, the database of multilingual projects needs an update. The fallback system is gone, so data needs to be migrated from the default language to all others.   
+A CLI command is provided for this purpose:
+
+```
+g i18n populateLocalizedRecords
+```
+
+That's it! You're done. ☕ 
+
 ## Version 3.8
 Garp moved to a Composer package.   
 This changes Garp a lot in that it has be able to stand on its own when tested for instance. A lot of unit tests broke because they relied on Garp being part of a bigger project. These tests have been moved out of Garp (conceptually you could say they're integration tests) and into a Garp sandbox project.
