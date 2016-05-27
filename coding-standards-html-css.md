@@ -97,7 +97,7 @@ Using the extend function in Sass, PostCSS or other tools quickly leads to bloat
 
 ### Specificity and order
 
-Do not rely on import order, modules will be imported alphabetically.
+**Do not rely on import order**, modules will be imported alphabetically.
 
 Do not qualify selectors unless you have a compelling reason to do so. If `.nav {}` will work, do not use `ul.nav {};`. To do so would limit the places you can use the .nav class and increase the specificity of the selector.
 
