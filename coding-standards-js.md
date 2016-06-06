@@ -4,7 +4,7 @@
 
 Recently, we adopted the handlers/enhancers pattern by Hidde De Vries. [Read about handlers and enhancers here](https://hiddedevries.nl/en/blog/2015-04-03-progressive-enhancement-with-handlers-and-enhancers).
 
-Generally, anything should be either an enhancer or handler. If you follow this pattern you colleagues never have to search far for your module.
+Generally, anything should be either an enhancer or handler. If you follow this pattern your colleagues never have to search far for your module.
 
 Speaking of modules: recent versions of the scaffold use actual ES6 modules:
 
