@@ -7,7 +7,7 @@ At its most basic, we generally prefer to not cram everything together.
 Use whitespace around parentheses, variables, and operators.
 Example:
 
-```
+```php
 <?php
 class Garp_FiddleStick {
     public function __construct($foo, $bar = null) {
@@ -34,7 +34,7 @@ class Garp_FiddleStick {
 We use tabs for indentation, but please just use spaces if you're aligning anything.
 For instance this docblock:
 
-```
+```php
 /**
  * @param Array   $data      Content of new record
  * @param Boolean $overwrite Wether to overwrite existing records.
@@ -45,7 +45,7 @@ Will be all screwed up if aligned using tabs. Different contexts render tabs dif
 
 Same goes for aligning things like variable declarations:
 
-```
+```php
 <?php
 $blue   = 'Leonardo';
 $red    = 'Rafael';
@@ -71,7 +71,7 @@ set colorcolumn=+1
 
 Prefix private or protected methods and properties with an underscore:
 
-```
+```php
 <?php
 protected $_data = array();
 
@@ -86,7 +86,7 @@ Also, generally we prefer `protected` over `private`.
 
 Try not to use more than three (3) arguments in a function or method definition:
 
-```
+```php
 <?php
 // BAD
 function fetchFiltered($page, $limit, $color, $brand, $group, $something, $else, $etc) {
@@ -97,7 +97,7 @@ function fetchFiltered($page, $limit, $color, $brand, $group, $something, $else,
 
 Convert to a parameter object (or array):
 
-```
+```php
 <?php
 // GOOD
 function fetchFiltered(array $params) {
@@ -113,7 +113,7 @@ See also ["Introduce Parameter Object"](http://sourcemaking.com/refactoring/intr
 ## Arrays
 Try to write array/object/dictionary properties on new lines:
 
-```
+```php
 <?php
 $abc = array(
     'pork' => 'butts',
@@ -126,7 +126,7 @@ $abc = array(
 ## Switch
 If you have to use a `switch`, align the `case` and `break` statements:
 
-```
+```php
 <?php
 switch ($breakfast) {
     case 'cereal':
@@ -147,7 +147,7 @@ Also, remember that cool kids use [Replace Conditional With Polymorphism](http:/
 
 Even though it's allowed to omit curly braces for one-liners, we generally prefer not to use them.
 
-```
+```php
 <?php
 if (!array_key_exists('Leonardo', $ninjaTurtles)) array_push($ninjaTurtles, 'Leonardo');
 ?>
@@ -155,7 +155,7 @@ if (!array_key_exists('Leonardo', $ninjaTurtles)) array_push($ninjaTurtles, 'Leo
 
 The reasoning for this is that it's easier to add lines in the future:
 
-```
+```php
 <?php
 if (!array_key_exists('Leonardo', $ninjaTurtles)) {
     array_push($ninjaTurtles, 'Leonardo');
@@ -176,7 +176,7 @@ Generally, the most important bits are:
 
 Most commonly violated in loops:
 
-```
+```php
 <?php
 public function listTurtles() {
     foreach ($turtles as $turtle) {
@@ -192,7 +192,7 @@ public function listTurtles() {
 
 Can be fixed using something like:
 
-```
+```php
 <?php
 public function listTurtles() {
     $output = '';
@@ -217,7 +217,7 @@ public function getOutputForTurtle($turtle) {
 
 ### Don't use the ELSE keyword
 Don't use this:
-```
+```php
 <?php
 function getBreakfast() {
     if ($this->guest->isVegetarian()) {
@@ -236,7 +236,7 @@ function getBreakfast() {
 
 Use an *early return*:
 
-```
+```php
 <?php
 function getBreakfast() {
     if (!$this->guest->isVegetarian()) {
