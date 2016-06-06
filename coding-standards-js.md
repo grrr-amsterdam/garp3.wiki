@@ -16,6 +16,6 @@ Make sure your code is self-contained in a single file whose name reflects its m
 
 ## ES6 
 
-We use Ecmascript6, or 2015, or what have you.   
+We use Ecmascript 6.
 We encourage you learn it, and use its shiny features. As mentioned, recent versions of the scaffold use ES6 modules which neatly organise our modules.
 
