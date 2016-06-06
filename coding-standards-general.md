@@ -8,7 +8,6 @@ Use whitespace around parentheses, variables, and operators.
 Example:
 
 ```php
-<?php
 class Garp_FiddleStick {
     public function __construct($foo, $bar = null) {
         if ($foo >= 10000) {
@@ -27,7 +26,6 @@ class Garp_FiddleStick {
         }
     }
 }
-?>
 ```
 
 ## Indentation
@@ -46,7 +44,6 @@ Will be all screwed up if aligned using tabs. Different contexts render tabs dif
 Same goes for aligning things like variable declarations:
 
 ```php
-<?php
 $blue   = 'Leonardo';
 $red    = 'Rafael';
 $orange = 'Michaelangelo';
@@ -72,12 +69,10 @@ set colorcolumn=+1
 Prefix private or protected methods and properties with an underscore:
 
 ```php
-<?php
 protected $_data = array();
 
 protected function _doSomething() {
 }
-?>
 ```
 
 Also, generally we prefer `protected` over `private`.
@@ -87,24 +82,20 @@ Also, generally we prefer `protected` over `private`.
 Try not to use more than three (3) arguments in a function or method definition:
 
 ```php
-<?php
 // BAD
 function fetchFiltered($page, $limit, $color, $brand, $group, $something, $else, $etc) {
     // ...
 }
-?>
 ```
 
 Convert to a parameter object (or array):
 
 ```php
-<?php
 // GOOD
 function fetchFiltered(array $params) {
     $page = $params['page'];
     // et cetera
 }
-?>
 ```
 
 See also ["Introduce Parameter Object"](http://sourcemaking.com/refactoring/introduce-parameter-object).
@@ -114,20 +105,17 @@ See also ["Introduce Parameter Object"](http://sourcemaking.com/refactoring/intr
 Try to write array/object/dictionary properties on new lines:
 
 ```php
-<?php
 $abc = array(
     'pork' => 'butts',
     'beef' => 'cake',
     'fruit' => 'loop'
 );
-?>
 ```
 
 ## Switch
 If you have to use a `switch`, align the `case` and `break` statements:
 
 ```php
-<?php
 switch ($breakfast) {
     case 'cereal':
         // ...
@@ -139,7 +127,6 @@ switch ($breakfast) {
         // ...
     break;
 }
-?>
 ```
 Also, remember that cool kids use [Replace Conditional With Polymorphism](http://refactoring.com/catalog/replaceConditionalWithPolymorphism.html).
 
@@ -148,20 +135,16 @@ Also, remember that cool kids use [Replace Conditional With Polymorphism](http:/
 Even though it's allowed to omit curly braces for one-liners, we generally prefer not to use them.
 
 ```php
-<?php
 if (!array_key_exists('Leonardo', $ninjaTurtles)) array_push($ninjaTurtles, 'Leonardo');
-?>
 ```
 
 The reasoning for this is that it's easier to add lines in the future:
 
 ```php
-<?php
 if (!array_key_exists('Leonardo', $ninjaTurtles)) {
     array_push($ninjaTurtles, 'Leonardo');
     debug('Leonardo missing');
 }
-?>
 ```
 
 ## Names
@@ -177,7 +160,6 @@ Generally, the most important bits are:
 Most commonly violated in loops:
 
 ```php
-<?php
 public function listTurtles() {
     foreach ($turtles as $turtle) {
         if ($turtle->hasWeapons()) {
@@ -187,13 +169,11 @@ public function listTurtles() {
         }
     }
 }
-?>
 ```
 
 Can be fixed using something like:
 
 ```php
-<?php
 public function listTurtles() {
     $output = '';
     foreach ($turtles as $turtle) {
@@ -212,13 +192,11 @@ public function getOutputForTurtle($turtle) {
     }
     return $output;
 }
-?>
 ```
 
 ### Don't use the ELSE keyword
 Don't use this:
 ```php
-<?php
 function getBreakfast() {
     if ($this->guest->isVegetarian()) {
         $bowl = new CerealBowl();
@@ -231,13 +209,11 @@ function getBreakfast() {
     }
     return $breakfast;
 }
-?>
 ```
 
 Use an *early return*:
 
 ```php
-<?php
 function getBreakfast() {
     if (!$this->guest->isVegetarian()) {
         return new Bacon();
@@ -248,7 +224,6 @@ function getBreakfast() {
     $bowl->add($milk);
     return $bowl;
 }
-?>
 ```
 
 ### Don't abbreviate
