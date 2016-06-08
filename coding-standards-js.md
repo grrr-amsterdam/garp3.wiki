@@ -1,5 +1,9 @@
 # Javascript
 
+## Formatting your code
+
+First things first: take a look at [the general coding standards](coding-standards-general) to make yourself familiar with the recommended coding style.
+
 ## General flow of operations
 
 Recently, we adopted the handlers/enhancers pattern by Hidde De Vries. [Read about handlers and enhancers here](https://hiddedevries.nl/en/blog/2015-04-03-progressive-enhancement-with-handlers-and-enhancers).
