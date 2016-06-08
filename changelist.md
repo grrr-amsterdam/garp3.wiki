@@ -18,6 +18,14 @@ g i18n populateLocalizedRecords
 
 Note that the process reads every multilingual record in your project and migrates its content to the accompanying record in every other language. It might take a long time to finish.
 
+Also, a tiny change is made to reflect recent Gulp setups. Projects are now required to have both a `assets.js.root` and a `assets.js.build` directory.  
+It used to be just `root`, but as of now that's reserved for your Javascript source files as opposed to actual compiled files. Example:
+
+```
+assets.js.root = "/js/src"
+assets.js.build = "/js/build/prod"
+```
+
 That's it! You're done. ☕ 
 
 ## Version 3.8
