@@ -1,8 +1,8 @@
 # Garp v3 Docs
 
-This documentation is about coding with Garp. For all workstation-based actions like building and releasing a project, deploying, or asset distribution, please see the [Golem Docs](http://code.grrr.nl/golem/wiki).
+This documentation is about coding with Garp. For all workstation-based actions like building and releasing a project, deploying, or asset distribution, please see the [Golem Docs](https://github.com/grrr-amsterdam/golem/wiki).
 
-To start a Garp project on your machine, see the [Golem quickstart guide](http://code.grrr.nl/golem/wiki/quickstart).
+To start a Garp project on your machine, see the [Golem quickstart guide](https://github.com/grrr-amsterdam/golem/wiki/quickstart).
 
 ## Core
 [Models](models)
