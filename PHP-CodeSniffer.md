@@ -10,7 +10,11 @@ We try to have a consistent codebase, and [SquizLabs' CodeSniffer](https://githu
 composer require squizlabs/php_codesniffer --dev
 ```
 
-- Make sure you have [this pre-commit hook](https://github.com/harmenjanssen/dotfiles/blob/master/git_template/hooks/pre-commit) installed.
+- Make sure you have [this pre-commit hook](https://github.com/harmenjanssen/dotfiles/blob/master/git_template/hooks/pre-commit) installed, and very important, that it's executable:
+
+```
+chmod +x .git/hooks/pre-commit
+```
 
 - Make sure Garp3 is at least version `3.9.11`
 
