@@ -52,6 +52,8 @@ To start a Garp project on your machine, see the [Golem quickstart guide](https:
 
 [Coding standards](coding-standards)
 
+[Setting up PHP CodeSniffer](php-codesniffer)
+
 [Changelist](changelist)
 
 [Troubleshooting](troubleshooting)
