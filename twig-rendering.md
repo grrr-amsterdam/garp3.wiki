@@ -104,7 +104,7 @@ Zend Framework's module system has been translated into Twig namespaces. The `de
 Other modules can be specified using Twig's namespace syntax:
 
 ```twig
-{# include partial from the default module }}
+{# include partial from the default module #}
 {{ include('partials/models.twig') }}
 
 {# include partial from Garp's 'g' module #}
