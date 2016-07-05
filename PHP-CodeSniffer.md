@@ -30,7 +30,8 @@ You can add the following to `.travis.yml`:
 before_script:
     - chmod -R +x vendor/bin/phpcs
 script:
-    - ./vendor/bin/phpcs --standard=vendor/grrr-amsterdam/garp3/phpcs.xml --colors --encoding=utf-8 -n -p $(git diff --name-only HEAD^..HEAD -- '*.php')
+    - if [ "$(git diff --name-only HEAD^..HEAD -- '*.php')" != "" ]; then ./vendor/bin/phpcs --standard=vendor/grrr-amsterdam/garp3/phpcs.xml --colors --encoding=utf-8 -n -p $(git diff --name-only HEAD^..HEAD -- '*.php'); fi
+
 ```
 
 to test the files in your last commit.
