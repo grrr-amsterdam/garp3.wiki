@@ -1,6 +1,28 @@
 # Authentication basics
 When you've built a new project using the Build command, authentication and ACL will be pretty much setup for you. The following are some short primers helping you in the configuration of these subjects.
 
+## Reading current user data
+
+The `Garp_Auth` object allows you to read details of the current user:
+
+```
+$auth = Garp_Auth::getInstance();
+$auth->isLoggedIn(); // @return bool
+$auth->getUserData(); // @return array
+```
+
+Note that `getUserData()` returns the contents of the cookie. This might not reflect the most recent changes in the database.
+
+Both controllers and views contain helpers that shortcut to `Garp_Auth`:
+
+```
+// inside a controller
+$this->_helper->auth->isLoggedIn();
+
+// inside a view
+$this->auth()->isLoggedIn()
+```
+
 ## Passwordless auth
 Garp uses _passwordless authentication_ by default (inspired by passwordless.net).  
 You configure passwordless auth using the following options:
