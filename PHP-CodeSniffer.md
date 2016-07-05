@@ -21,3 +21,16 @@ chmod +x .git/hooks/pre-commit
 That's it!
 
 It's a good idea to create a `.git_template` directory to include the hook. That way `git init` will setup all your repos to automatically include the hook. See also [this Stack Overflow question](http://stackoverflow.com/questions/16363460/set-up-a-default-directory-structure-on-git-init).
+
+## Travis integration
+
+You can add the following to `.travis.yml`:
+
+```
+before_script:
+    - chmod -R +x vendor/bin/phpcs
+script:
+    - ./vendor/bin/phpcs --standard=vendor/grrr-amsterdam/garp3/phpcs.xml --colors --encoding=utf-8 -n -p $(git diff --name-only HEAD^..HEAD -- '*.php')
+```
+
+to test the files in your last commit.
