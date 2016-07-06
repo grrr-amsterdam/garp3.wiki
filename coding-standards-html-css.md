@@ -4,8 +4,7 @@ Author: Mattijs Bliek
 
 ### Writing style
 
-- Use tabs with a tabwidth of 4 spaces.
-- Use spaces if you want to align things.
+- Use 4 spaces to indent stuff
 - Write single line CSS
 - Limit your lines to 80 characters. If you need to split up lines, bundle related properties.
 - Each selector's on its own line.
@@ -117,7 +116,7 @@ Never couple JavaScript and CSS. If you need a class as an anchor for your javas
 
 ### Modularity
 
-If you have a module called `.event`, there should be a corresponding `event.css` (of Sass equivalent) file. Preferably, there should also be an HTML file to match.
+If you have a module called `.event`, there should be a corresponding `event.css` (or Sass equivalent) file. Preferably, there should also be an HTML file to match.
 
 In the file `event.css`, all selectors should start with `.event`. Using other module selectors makes the modules dependant on each other and no longer modular.
 
