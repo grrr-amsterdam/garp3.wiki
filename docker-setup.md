@@ -1,3 +1,5 @@
+# Docker Setup
+
 ## Score the Docker client
 You will need the client which uses native containerization, as opposed to a VirtualBox layer.
 This is always the case on Linux, but on Mac and Windows you need the Beta client (at least, in July 2016).
