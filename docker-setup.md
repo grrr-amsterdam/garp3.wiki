@@ -15,7 +15,7 @@ Make sure the happy little whale is running in your task bar.
 * Now you can run the site on [localhost](http://localhost), or a custom hostname you defined in `/etc/hosts`, pointing to `127.0.0.1`.
 
 ## Running commands on the Docker container
-To make it easy to directly run commands on the container, we will create an alias on our host.
+To make it easy to directly run commands on the container, we will create a shortcut on our host.
 
 For Bash, create a function in f.i. your `~/.bash_profile`:
 ```
