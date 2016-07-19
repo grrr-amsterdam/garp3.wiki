@@ -1,4 +1,5 @@
 # Docker Setup
+Docker enables you to get going with a development environment that's ready to run out-of-the-box.
 
 ## Score the Docker client
 You will need the client which uses native containerization, as opposed to a VirtualBox layer.
