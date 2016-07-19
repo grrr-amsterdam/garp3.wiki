@@ -14,9 +14,6 @@ Make sure the happy little whale is running in your task bar.
 * Run `docker-compose up`, which will start up the virtual instances. Or `docker-compose up -d` to run in daemon mode, if you want your command prompt back and don't need full debug info in your terminal.
 * Now you can run the site on [localhost](http://localhost), or a custom hostname you defined in `/etc/hosts`, pointing to `127.0.0.1`.
 
-## Shortcuts
-...... (WIP)
-
 ## Running commands on the Docker container
 To make it easy to directly run commands on the container, we will create an alias on our host.
 
@@ -40,7 +37,7 @@ For instance:
 `$ dock npm install` - Install NPM packages with the npm version installed in the container.
 `$ dock g spawn` - Run a Garp 'Spawn' command, generating models.
 
-## Booting into the shell
+### Booting into the shell
 With the same shortcut, we can also log into out container.
 
 `$ dock bash` - Open a shell session into the container.
