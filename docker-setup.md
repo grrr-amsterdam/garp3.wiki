@@ -37,15 +37,20 @@ Get directory listing within the container:
 `$ dock ls`
 
 Install NPM packages with the npm version installed in the container:
-`$ dock npm install`
+```
+$ dock npm install
+```
 
 Run a Garp 'Spawn' command, generating models:
-`$ dock g spawn`
+```
+$ dock g spawn
+```
 
 ### Booting into the shell
-With the same shortcut, we can also log into out container.
-
-`$ dock bash` - Open a shell session into the container.
+With the same shortcut, we can also open a shell session to our container:
+```
+$ dock bash
+```
 
 
 ## Troubleshooting
