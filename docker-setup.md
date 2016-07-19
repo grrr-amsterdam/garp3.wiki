@@ -53,7 +53,10 @@ With the same shortcut, we can also open a shell session to our container:
 ```
 $ dock bash
 ```
-
+or if you want Fish shell:
+```
+$ dock fish
+```
 
 ## Troubleshooting
 ### Port in use? Free the ports!
