@@ -17,11 +17,6 @@ Make sure the happy little whale is running in your task bar.
 ## Shortcuts
 ...... (WIP)
 
-## Booting into the shell
-```
-dock bash
-```
-
 ## Running commands on the Docker container
 To make it easy to directly run commands on the container, we will create an alias on our host.
 
@@ -44,8 +39,12 @@ For instance:
 `$ dock ls` - Get directory listing within the container
 `$ dock npm install` - Install NPM packages with the npm version installed in the container.
 `$ dock g spawn` - Run a Garp 'Spawn' command, generating models.
+
+## Booting into the shell
+With the same shortcut, we can also log into out container.
+
 `$ dock bash` - Open a shell session into the container.
-```
+
 
 ## Troubleshooting
 ### Port in use? Free the ports!
