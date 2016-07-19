@@ -32,10 +32,15 @@ end
 ```
 
 From then on, you can run commands directly with `dock [COMMAND]`.
-For instance:
-`$ dock ls` - Get directory listing within the container
-`$ dock npm install` - Install NPM packages with the npm version installed in the container.
-`$ dock g spawn` - Run a Garp 'Spawn' command, generating models.
+
+Get directory listing within the container:
+`$ dock ls`
+
+Install NPM packages with the npm version installed in the container:
+`$ dock npm install`
+
+Run a Garp 'Spawn' command, generating models:
+`$ dock g spawn`
 
 ### Booting into the shell
 With the same shortcut, we can also log into out container.
