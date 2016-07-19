@@ -1,5 +1,5 @@
 # Docker Setup
-Docker enables you to get going with a development environment that's ready to run out-of-the-box.
+Docker enables you to get going with a development environment that's ready to run out-of-the-box. It ensures we are all running the same (Linux based) environment and takes away the pain of installing dependencies.
 
 ## Score the Docker client
 You will need the client which uses native containerization, as opposed to a VirtualBox layer.
@@ -23,6 +23,22 @@ dock bash
 ```
 
 ## Running commands on the Docker container
+To make it easy to directly run commands on the container, we will create an alias on our host.
+
+For Bash, create a function in f.i. your `~/.bash_profile`:
+```
+function dock {
+    docker exec -it ${PWD##*/}_web_1 $argv
+}
+```
+
+For Fish shell, create a fish function:
+```
+function dock
+    docker exec -it (basename $PWD)_web_1 $argv
+end
+```
+
 ```
 dock g spawn
 ```
