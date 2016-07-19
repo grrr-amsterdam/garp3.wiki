@@ -13,7 +13,7 @@ Make sure the happy little whale is running in your task bar.
 * cd into to the project directory.
 * Run `docker-compose up`, which will start up the virtual instances, returning the log output directly in your screen.
 * Or use `docker-compose up -d` instead, to run in daemon mode, if you want your command prompt back and don't need full debug info in your terminal.
-* Now you can run the site on [localhost](http://localhost), or a custom hostname you defined in `/etc/hosts`, pointing to `127.0.0.1`.
+* Now you can run the site on [localhost](http://localhost), or a custom hostname you have defined in `/etc/hosts`, pointing to `127.0.0.1`.
 
 ## Working with the Docker containers
 ### Shortcut on your host
