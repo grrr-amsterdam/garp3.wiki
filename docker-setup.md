@@ -39,8 +39,12 @@ function dock
 end
 ```
 
-```
-dock g spawn
+From then on, you can run commands directly with `dock [COMMAND]`.
+For instance:
+`$ dock ls` - Get directory listing within the container
+`$ dock npm install` - Install NPM packages with the npm version installed in the container.
+`$ dock g spawn` - Run a Garp 'Spawn' command, generating models.
+`$ dock bash` - Open a shell session into the container.
 ```
 
 ## Troubleshooting
