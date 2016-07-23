@@ -11,14 +11,15 @@ In case you run into problems, refer to the [Docker troubleshooting](docker-trou
 * Now you can run the site on [localhost](http://localhost), or a custom hostname you have defined in `/etc/hosts`, pointing to `127.0.0.1`.
 
 ## Preparing the project
+### Database
 First off, you need a functional database.
 
-### Database without content
+#### Database without content
 * Make sure your Docker container is running (with `docker-compose up -d`).
 * Run `dock g spawn` to setup the database scheme and the MySQL views.
 * Run `dock g snippet create` to create essential text snippets (often necessary, not always).
 
-### Database with content
+#### Database with content
 * Make sure your Docker container is running (with `docker-compose up -d`).
 * Connect to the MySQL container exposed on localhost with a database client.
 * Import a database from f.i. the production site into your local database.
