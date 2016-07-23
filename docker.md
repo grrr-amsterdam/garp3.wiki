@@ -16,7 +16,7 @@ In case you run into problems, refer to the [Docker troubleshooting](docker-trou
 Your database data will persist, since it's stored in the local directory on the host.
 
 ## Running commands on the container
-Make sure you have the 'dock' shortcut in your shell, as described in the [Docker setup](docker-setup).
+Make sure you have the `dock` shortcut in your shell, as described in the [Docker setup](docker-setup).
 From then on, you can run commands within the container directly with `dock [COMMAND]`.
 
 Get directory listing within the container:
