@@ -22,6 +22,7 @@ First off, you need a functional database.
 #### Database with content
 * Make sure your Docker container is running (with `docker-compose up -d`).
 * Connect to the MySQL container exposed on localhost with a database client.
+
 Example: `dock mysql -h db -u root -p`
 * Import a database from f.i. the production site into your local database.
 
