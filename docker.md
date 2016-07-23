@@ -21,11 +21,13 @@ First off, you need a functional database. You can either start off with an empt
 
 #### Database with content
 * Make sure your Docker container is running (with `docker-compose up -d`).
-* Connect to the MySQL container exposed on localhost with a database client.
-
+* Place the `.sql` database dump in the root of your project directory.
+* Connect to the web server, then run the `mysql` to import your database dump into the database server.
 ```
-dock mysql -h db -u root -p
+$ dock bash
+$ mysql -h db --password=secret -u root my_database < my_database_dump.sql
 ```
+The file `my_database_dump.sql` doesn't need a full path, because we are inside the web server, in `/var/www/html`, where your local project directory is mounted to.
 The web server (addressed by using `dock`) can reach the database server by hostname `db`, as defined in `docker-compose.yml`. The password for the root database user is also defined in that file.
 * Import a database from f.i. the production site into your local database.
 
