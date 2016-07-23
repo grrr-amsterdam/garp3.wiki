@@ -16,4 +16,4 @@ $ docker-compose pull
 
 ## Can't reach host
 * Is Docker running?
-* Are you using the right IP address? In the beta client this is localhost by default, not in the older client.
+* Are you using the right IP address? In the beta client this is `localhost` by default, in the older client this is `192.168.99.100`.
