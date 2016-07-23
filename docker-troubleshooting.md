@@ -17,3 +17,9 @@ $ docker-compose pull
 ## Can't reach host
 * Is Docker running?
 * Are you using the right IP address? In the beta client this is `localhost` by default, in the older client this is `192.168.99.100`.
+
+## Everything SNAFU
+If a machine is stuck, or something very weird happens, this usually works as a hardcore fallback method.
+* Restart the Docker app
+* `docker-compose down -v`
+* `docker-compose up -d`
