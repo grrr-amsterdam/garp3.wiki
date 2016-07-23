@@ -1,6 +1,6 @@
 # Setup
 First, make sure you followed our [Docker setup](docker-setup) instructions.
-
+In case you run into problems, refer to the [Docker troubleshooting](docker-troubleshooting).
 
 # Usage
 ## Starting up the Docker environment
