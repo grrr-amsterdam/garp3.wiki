@@ -10,10 +10,22 @@ In case you run into problems, refer to the [Docker troubleshooting](docker-trou
 * Or use `docker-compose up -d` instead, to run in daemon mode, if you want your command prompt back and don't need full debug info in your terminal.
 * Now you can run the site on [localhost](http://localhost), or a custom hostname you have defined in `/etc/hosts`, pointing to `127.0.0.1`.
 
-## Stopping the Docker environment
-* Use `docker-compose stop`, or
-* Use `docker-compose down -v` if you want to recreate your containers.
-Your database data will persist, since it's stored in the local directory on the host.
+## Preparing the project
+First off, you need a functional database.
+
+### Database without content
+* Make sure your Docker container is running (with `docker-compose up -d`).
+* Run `dock g spawn` to setup the database scheme and the MySQL views.
+* Run `dock g snippet create` to create essential text snippets (often necessary, not always).
+
+### Database with content
+* Make sure your Docker container is running (with `docker-compose up -d`).
+* Connect to the MySQL container exposed on localhost with a database client.
+* Import a database from f.i. the production site into your local database.
+
+### Frontend assets
+* If there is CSS or Javascript missing, you will probably need to build them with `dock gulp`, or from your host system.
+
 
 ## Running commands on the container
 Make sure you have the `dock` shortcut in your shell, as described in the [Docker setup](docker-setup).
@@ -41,3 +53,8 @@ or if you want Fish shell:
 ```
 $ dock fish
 ```
+
+## Stopping the Docker environment
+* Use `docker-compose stop`, or
+* Use `docker-compose down -v` if you want to recreate your containers.
+Your database data will persist, since it's stored in the local directory on the host.
