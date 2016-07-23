@@ -4,10 +4,13 @@ First, make sure you followed our [Docker setup](docker-setup) instructions.
 In case you run into problems, refer to the [Docker troubleshooting](docker-troubleshooting).
 
 # Usage
-
+[Starting up the containers](#starting-up-the-docker-containers)
+[Preparing the project](#preparing-the-project)
+[Running commands](#running-commands-on-the-container)
+[Logging in](#logging-into-the-container)
 [Stopping](#stopping-the-docker-environment)
 
-## Starting up the Docker environment
+## Starting up the Docker containers
 * `cd` into to the project directory.
 * Run `docker-compose up`, which will start up the virtual instances, returning the log output of all containers (both database and web server) directly in your screen.
 * Or use `docker-compose up -d` instead, to run in daemon mode, if you want your command prompt back and don't need full debug info in your terminal.
