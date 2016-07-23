@@ -52,7 +52,7 @@ Run a Garp 'Spawn' command, generating models:
 $ dock g spawn
 ```
 
-### Loggin into the container
+### Logging into the container
 With the same shortcut, we can also open a shell session to our container:
 ```
 $ dock bash
