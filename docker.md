@@ -26,6 +26,7 @@ First off, you need a functional database.
 ```
 dock mysql -h db -u root -p
 ```
+The web server (addressed by using `dock`) can reach the database server by hostname `db`, as defined in `docker-compose.yml`. The password for the root database user is also defined in that file.
 * Import a database from f.i. the production site into your local database.
 
 ### Frontend assets
