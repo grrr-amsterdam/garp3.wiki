@@ -15,6 +15,10 @@ Make sure the happy little whale is running in your task bar.
 * Or use `docker-compose up -d` instead, to run in daemon mode, if you want your command prompt back and don't need full debug info in your terminal.
 * Now you can run the site on [localhost](http://localhost), or a custom hostname you have defined in `/etc/hosts`, pointing to `127.0.0.1`.
 
+## Stopping the Docker environment
+* Use `docker-compose stop`
+* Do _not_ use `docker-compose down` if you want your database data to persist.
+
 ## Working with the Docker containers
 ### Shortcut on your host
 To make it easy to directly run commands on the container, we will create a shortcut on our host.
