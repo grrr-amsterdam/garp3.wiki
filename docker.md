@@ -12,7 +12,7 @@ In case you run into problems, refer to the [Docker troubleshooting](docker-trou
 
 ## Preparing the project
 ### Database
-First off, you need a functional database.
+First off, you need a functional database. You can either start off with an empty database, or use a dump from the (production) database server.
 
 #### Database without content
 * Make sure your Docker container is running (with `docker-compose up -d`).
