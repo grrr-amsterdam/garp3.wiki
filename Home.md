@@ -5,7 +5,7 @@ This documentation is about coding with Garp. For all workstation-based actions 
 To start a Garp project on your machine, see the [Golem quickstart guide](https://github.com/grrr-amsterdam/golem/wiki/quickstart).
 
 ## Running Garp projects
-The easiest way to start is to use our [Docker](docker) configuration for Garp 3.
+The easiest way to start is to use our [Docker configuration for Garp 3](docker).
 
 ## Core
 [Models](models)
