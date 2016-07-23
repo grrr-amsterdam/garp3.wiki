@@ -17,10 +17,15 @@ function dock {
     docker exec -it ${PWD##*/}_web_1 $argv
 }
 ```
+And then source your script:
+```
+. ~/.bash_profile
+```
 
 For Fish shell, create a fish function:
 ```
 function dock
     docker exec -it (basename $PWD)_web_1 $argv
 end
+funcsave dock
 ```
