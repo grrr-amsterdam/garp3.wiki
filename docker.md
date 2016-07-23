@@ -5,10 +5,15 @@ In case you run into problems, refer to the [Docker troubleshooting](docker-trou
 
 # Usage
 [Starting up the containers](#starting-up-the-docker-containers)
+
 [Preparing the project](#preparing-the-project)
+
 [Running commands](#running-commands-on-the-container)
+
 [Logging in](#logging-into-the-container)
+
 [Stopping](#stopping-the-docker-environment)
+
 
 ## Starting up the Docker containers
 * `cd` into to the project directory.
