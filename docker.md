@@ -43,7 +43,7 @@ Note that:
 * The web server (addressed by using `dock`) can reach the database server by hostname `db`, as defined in `docker-compose.yml`. The password for the root database user is also defined in that file.
 
 ### Frontend assets
-* If there is CSS or Javascript missing, you will probably need to build it:
+* If there is CSS or Javascript missing, you will need to build it:
 ```
 $ dock npm i
 $ dock gulp
