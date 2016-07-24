@@ -30,3 +30,11 @@ If a machine is stuck and won't shut down, this usually works as a hardcore fall
 * Restart the Docker app
 * `docker-compose down -v`
 * `docker-compose up -d`
+
+## It works on my host, but not in Docker
+Something is happening and it seems to be specifically tied to the Docker setup?
+To debug, you can take a look at the setup that we use for Docker.
+It consists of 3 opensource images:
+* the [web server](https://github.com/grrr-amsterdam/garp3-httpd-docker)
+* the [database server](https://github.com/grrr-amsterdam/garp3-db-docker)
+* and the [data storage container](https://github.com/grrr-amsterdam/garp3-data-docker)
