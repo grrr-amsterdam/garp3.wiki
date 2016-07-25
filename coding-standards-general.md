@@ -29,7 +29,7 @@ class Garp_FiddleStick {
 ```
 
 ## Indentation
-We use tabs for indentation, but please just use spaces if you're aligning anything.
+We use <del>`tabs`</del> `spaces` for indentation, but please just use spaces if you're aligning anything.
 For instance this docblock:
 
 ```php
