@@ -29,8 +29,8 @@ class Garp_FiddleStick {
 ```
 
 ## Indentation
-We use <del>`tabs`</del> `spaces` for indentation, but please just use spaces if you're aligning anything.
-For instance this docblock:
+We use spaces for indentation. Set your editor to replace your tabs with spaces before you're saving it in a Garp project.
+An example for why we use spaces instead of tabs is for instance this docblock:
 
 ```php
 /**
