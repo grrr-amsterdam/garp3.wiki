@@ -29,7 +29,11 @@ class Garp_FiddleStick {
 ```
 
 ## Indentation
-We use spaces for indentation. Set your editor to replace your tabs with spaces before you're saving it in a Garp project.
+We use spaces for indentation. 
+* 2 spaces for Javascript
+* 4 spaces for the rest
+
+Set your editor to replace your tabs with spaces before you're saving it in a Garp project.
 An example for why we use spaces instead of tabs is for instance this docblock:
 
 ```php
