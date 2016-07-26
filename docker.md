@@ -80,5 +80,5 @@ $ dock fish
 
 ## Stopping the Docker environment
 * Use `docker-compose stop`, or
-* Use `docker-compose down -v` if you want to recreate your containers.
-Your database data will persist, since it's stored in the local directory on the host.
+* Use `docker-compose down` if you want to recreate your containers.
+Your database data will persist, since it's stored in it's own container.
