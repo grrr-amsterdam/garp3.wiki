@@ -54,7 +54,9 @@ Make sure you have the `dock` shortcut in your shell, as described in the [Docke
 From then on, you can run commands within the container directly with `dock [COMMAND]`.
 
 Get directory listing within the container:
-`$ dock ls`
+```bash
+$ dock ls
+```
 
 Install NPM packages with the npm version installed in the container:
 ```
