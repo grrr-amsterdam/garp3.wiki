@@ -28,7 +28,7 @@ Solution is to compile again inside the container:
 ## Everything SNAFU
 If a machine is stuck and won't shut down, this usually works as a hardcore fallback method.
 * Restart the Docker app
-* `docker-compose down -v`
+* `docker-compose down`
 * `docker-compose up -d`
 
 ## It works on my host, but not in Docker
