@@ -18,7 +18,7 @@ These are not part of the codebase, but instead uploaded by a user, f.i. in the 
 ## Static images
 These are part of the codebase and can't be uploaded by a user.
 
-See how to [render images in a view](rendering-images)
+[Render static images in a view](rendering-images)
 
 
 ## Interface images
