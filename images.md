@@ -1,3 +1,17 @@
+# Generating images
+Every uploaded image has multiple 'scaling templates', defined in `application/configs/assets.ini`. You can create your own scaling template, setting proportions and cropping. Every uploaded image will be scaled to all configured image templates.
+When you create a new template, you will have to generate the scaled images again.
+On the commandline, these are some options:
+
+```bash
+g image generateScaled 
+g image generateScaled --template=medium_square
+g image generateScaled --filename=picture.png
+g image generateScaled --overwrite
+```
+This will take the source image (locally or on a file storage service like Amazon S3), generate the scaled versions, and write them back to wherever the source file is hosted.
+The `filename` argument takes the name of a file (without the path) in `/uploads/images` .
+
 # Rendering images from a view
 ## Rendering scaled uploads
 Use the image helper to render an html image tag displaying a scaled version of an uploaded image. You can use this from within a view or partial:
