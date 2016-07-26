@@ -1,5 +1,5 @@
 # Generating images
-Every uploaded image has multiple 'scaling templates', defined in `application/configs/assets.ini`. You can create your own scaling template, setting proportions and cropping. Every uploaded image will be scaled to all configured image templates.
+Every uploaded image has multiple _scaling templates_, defined in `application/configs/assets.ini`. You can create your own scaling template, setting proportions and cropping. Every uploaded image will be scaled to all configured image templates.
 When you create a new template, you will have to generate the scaled images again.
 On the commandline, these are some options:
 
