@@ -1,7 +1,12 @@
 # Generating images
+
+[Rendering images in a view](rendering-images)
+
+[Generating images in a view](generating-images)
+
+# Generating images
 Every uploaded image has multiple _scaling templates_, defined in `application/configs/assets.ini`. You can create your own scaling template, setting proportions and cropping. Every uploaded image will be scaled to all configured image templates.
-When you create a new template, you will have to generate the scaled images again.
-On the commandline, these are some options:
+When you create a new template, you will have to generate the missing scaled images of the existing uploaded images. On the commandline, these are some options for that situation:
 
 ```bash
 g image generateScaled 
