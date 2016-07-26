@@ -15,7 +15,7 @@ To make it easy to directly run commands on the container, we will create a shor
 Create a function in f.i. your `~/.bash_profile`:
 ```
 function dock {
-    docker exec -it ${PWD##*/}_web_1 $argv
+    docker exec -it ${PWD##*/}_web_1 "$@"
 }
 ```
 And then source your script:
