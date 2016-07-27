@@ -26,7 +26,9 @@ Solution is to compile again inside the container:
 * Are you using the right IP address? In the beta client this is `localhost` by default, in the older client this is `192.168.99.100`.
 
 ## MySQL error
-_"--initialize specified but the data directory has files in it. Aborting."_
+```
+--initialize specified but the data directory has files in it. Aborting.
+```
 This is caused by a permission error on the mounted data volume. If this happens, please report it to us, with instructions on how to reproduce it.
 As a workaround, you can delete `application/data/docker/*` and restart the server, which will empty the database and force MySQL to reinitialize.
 
