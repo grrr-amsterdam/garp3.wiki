@@ -42,4 +42,4 @@ git push origin --tags
 
 This allows implementing authors to freeze Garp at a specific version.
 
-
+More info on [Contributing to the Garp codebase](contributing).
