@@ -5,6 +5,12 @@ For every (necessary) backward-incompatible Garp update we create a new tag, wit
 
 (not entirely semver-compatible, we know, but historically more compatible with how we came to Garp version 3 in the first place)
 
+## Version 3.9.39
+
+Tiny change that should not really affect you but might still: the cache directory for HTMLPurifier has moved from `/application/data/cache/` to `/application/data/cache/htmlpurifier`.   
+This makes it easier to git ignore the damn thing. Alternatively you can configure `htmlFilterable.cachePath` if you wish to use another directory.   
+Capistrano will auto-create the right directory when deploying so it's probably best to just stick to `application/data/cache/htmlpurifier`.
+
 ## Version 3.9
 
 Translatable behavior has been refactored. (See commit https://github.com/grrr-amsterdam/garp3/commit/4d200b62d5d70f8b0a08499e683d10c47baaf6ef)
