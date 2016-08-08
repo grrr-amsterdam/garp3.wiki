@@ -15,6 +15,8 @@ htmlFilterable.cachePath = APPLICATION_PATH "/data/cache/htmlpurifier"
 
 Note that it's also recommended to specify something nested _inside_ `application/data/cache`. In the past its `URI`, `HTML` and `CSS` directories ended up directly inside `/application/data/cache`, but in order to namespace everything a bit more neatly, let's use a dedicated folder. (incidentally: this is also the directory that Capistrano will auto-create on the web server)
 
+If not configured, no path will be specified to HTMLPurifier.
+
 ## Version 3.9
 
 Translatable behavior has been refactored. (See commit https://github.com/grrr-amsterdam/garp3/commit/4d200b62d5d70f8b0a08499e683d10c47baaf6ef)
