@@ -1,9 +1,13 @@
 ### Wrap elements in a fieldset
 Use the `addDisplayGroup()` method:
 ```php
-$form->addDisplayGroup(array(
-'street', 'zipcode', 'city'
-), 'address', array('legend' => 'Address info'));
+$form->addDisplayGroup(
+  array(
+    'street', 'zipcode', 'city'
+  ),
+  'address',
+  array('legend' => 'Address info')
+);
 ```
 
 This wraps the elements street, zipcode and city in a display group named address with a legend reading "Address info". A display group is rendered as a fieldset.
