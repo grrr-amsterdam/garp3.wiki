@@ -12,7 +12,11 @@ $form->addElement('password', 'confirm_pass', array(
 This will also add a data-identical-to attribute, which is used by Javascript to provide the same validation on the front-end. Unfortunately this only works when the element is created via `Garp_Form::createElement()` or `Garp_Form::addElement()` and you pass the validator directly along via the options array.
 Whenever you add the validator at a later state, for instance like this:
 ```php
-$form->getElement('confirm_pass')->addValidator('Identical', false, array('token' => 'pass'));
+$form->getElement('confirm_pass')->addValidator(
+  'Identical',
+  false,
+  array('token' => 'pass')
+);
 ```
 You must add the data-attribute yourself:
 
