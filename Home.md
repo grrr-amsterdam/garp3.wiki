@@ -90,3 +90,5 @@ Documentation roughly grouped into meaningful sections:
 [Changelist](changelist)
 
 [Troubleshooting](troubleshooting)
+
+[Recommended Javascripts plugins](recommended-js-plugins)
