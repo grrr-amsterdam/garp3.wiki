@@ -14,8 +14,8 @@ To start a Garp project on your machine, check out the [Garp Scaffold](https://g
 Garp installs a `g` binary into `vendor/bin`. It helps you perform numerous tasks, such as asset distribution, cache clearing, adding users, shortcuts for `git-flow` or Amazon AWS.
 
 Related reading: 
-- [Command-line primer](https://github.com/grrr-amsterdam/garp3/wiki/cli)   
-- [List of cli commands](https://github.com/grrr-amsterdam/garp3/wiki/cli-commands)
+- [Command-line primer](cli)   
+- [List of cli commands](All-CLI-commands)
 
 ## Running Garp projects
 
