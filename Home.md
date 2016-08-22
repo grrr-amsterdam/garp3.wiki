@@ -64,6 +64,7 @@ Documentation roughly grouped into meaningful sections:
 - [Versioning](versioning)
 - [Coding standards](coding-standards)
 - [Setting up PHP CodeSniffer](php-codesniffer)
+- [Running HTTPS locally](local-https)
 - [Changelist](changelist)
 - [Troubleshooting](troubleshooting)
 - [Migrating to Composer package](garp-composer)
