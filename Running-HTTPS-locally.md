@@ -114,6 +114,6 @@ In case this is a new website, you should also modify your hosts file to direct 
 
 
 ##Troubleshooting
-This configuration worked for me. If this configuration is not working for you? Please get in touch with me ;) Ramiro.
+This configuration worked for me. If this configuration is not working for you? Please get in touch with me ;) [Ramiro.](https://github.com/HammenWS)
 
 
