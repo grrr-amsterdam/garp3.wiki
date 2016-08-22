@@ -55,6 +55,7 @@ Documentation roughly grouped into meaningful sections:
 
 [Unit testing](unit-testing)
 
+[E2E testing](e2e-testing)
 
 ## Modules
 [CMS](cms)
