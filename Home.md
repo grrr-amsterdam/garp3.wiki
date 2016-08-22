@@ -91,4 +91,10 @@ Documentation roughly grouped into meaningful sections:
 
 [Troubleshooting](troubleshooting)
 
+## Frontend
+
+Garp is not a front-end framework per se, but the Garp Scaffold is opinionated and contains a `Gulpfile.js` and some JS dependencies.
+
+[Running Tasks with Gulp](gulp)
+
 [Recommended Javascript plugins](recommended-js-plugins)
