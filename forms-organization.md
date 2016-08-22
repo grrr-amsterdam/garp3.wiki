@@ -22,7 +22,7 @@ class App_Form_Login extends Garp_Form {
 }
 ```
 Done. It's that easy. In your controller you can add similar code as before. The only difference is that you instantiate an `App_Form_Login` instead of a blank `Garp_Form`:
-```
+```php
 $form = new App_Form_Login();
 ```
 
