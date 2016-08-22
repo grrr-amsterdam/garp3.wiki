@@ -23,7 +23,7 @@ The easiest way to start is to use our [Docker configuration for Garp 3](docker)
 
 ## Upgrading from an old version?
 
-[The changelog](Changelist) will tell you exactly what to do.
+- [The changelog](Changelist) will tell you exactly what to do.
 
 ---------------------------
 
@@ -31,73 +31,46 @@ Documentation roughly grouped into meaningful sections:
 
 ## Core
 
-[Models](models)
-
-[Spawn](spawn) — Model generator
-
-[Routing](routing)
-
-[Authentication](authentication)
-
-[Images](images)
-
-[Snippets](snippets) — Loose fragments of content
-
-[Internationalisation](internationalisation) — I18n
-
-[Cache](cache)
-
-[Commandline](cli)
-
-[Utility](util)
-
-[Views](views)
-
-[Unit testing](unit-testing)
-
-[E2E testing](e2e-testing)
+- [Models](models)
+- [Spawn](spawn) — Model generator
+- [Routing](routing)
+- [Authentication](authentication)
+- [Images](images)
+- [Snippets](snippets) — Loose fragments of content
+- [Internationalisation](internationalisation) — I18n
+- [Cache](cache)
+- [Command-line](cli)
+- [Utility](util)
+- [Views](views)
+- [Unit testing](unit-testing)
+- [E2E testing](e2e-testing)
+- [A/B testing](ab-testing)
 
 ## Modules
-[CMS](cms)
-
-[Forms](forms)
-
-[Facebook](facebook)
-
-[Email](email)
-
-[Pagination](pagination)
-
-[Flash messages](flash-messages) — Alerts
-
-[Vimeo](vimeo)
-
-[ExtJS](extjs)
+- [CMS](cms)
+- [Forms](forms)
+- [Facebook](facebook)
+- [Email](email)
+- [Pagination](pagination)
+- [Flash messages](flash-messages) — Alerts
+- [Vimeo](vimeo)
+- [ExtJS](extjs)
 
 ## Meta
 
-[Deployment](deployment)
-
-[Contributing](contributing)
-
-[Versioning](versioning)
-
-[Coding standards](coding-standards)
-
-[Setting up PHP CodeSniffer](php-codesniffer)
-
-[Prerequisites](prerequisites)
-
-[Changelist](changelist)
-
-[Troubleshooting](troubleshooting)
-
-[Migrating to Composer package](garp-composer)
+- [Prerequisites](prerequisites)
+- [Deployment](deployment)
+- [Contributing](contributing)
+- [Versioning](versioning)
+- [Coding standards](coding-standards)
+- [Setting up PHP CodeSniffer](php-codesniffer)
+- [Changelist](changelist)
+- [Troubleshooting](troubleshooting)
+- [Migrating to Composer package](garp-composer)
 
 ## Frontend
 
 Garp is not a front-end framework per se, but the Garp Scaffold is opinionated and contains a `Gulpfile.js` and some JS dependencies.
 
-[Running Tasks with Gulp](gulp)
-
-[Recommended Javascript plugins](recommended-js-plugins)
+- [Running Tasks with Gulp](gulp)
+- [Recommended Javascript plugins](recommended-js-plugins)
