@@ -45,7 +45,7 @@ g cdn distribute --since="7 days ago"
 g cdn distribute --since=forever
 ```
 
-See also [Distributing Assets](https://github.com/grrr-amsterdam/golem/wiki/distributing-assets)
+See also [Distributing Assets](distributing-assets)
 
 ## Cluster
 
