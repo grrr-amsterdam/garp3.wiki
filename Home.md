@@ -6,6 +6,8 @@ Welcome to Garp! Garp is a framework and CMS built on top of Zend Framework.
 
 To start a Garp project on your machine, check out the [Garp Scaffold](https://github.com/grrr-amsterdam/garp_scaffold) project. It lets you setup a blank project using `Composer`'s `create-project`.
 
+[Complete quickstart is here.](quickstart)
+
 ## Garp on the command-line
 
 Garp installs a `g` binary into `vendor/bin`. It helps you perform numerous tasks, such as asset distribution, cache clearing, adding users, shortcuts for `git-flow` or Amazon AWS.
