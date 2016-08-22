@@ -91,4 +91,4 @@ Documentation roughly grouped into meaningful sections:
 
 [Troubleshooting](troubleshooting)
 
-[Recommended Javascripts plugins](recommended-js-plugins)
+[Recommended Javascript plugins](recommended-js-plugins)
