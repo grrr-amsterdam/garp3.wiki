@@ -1,13 +1,33 @@
 # Garp v3 Docs
 
-This documentation is about coding with Garp. For all workstation-based actions like building and releasing a project, deploying, or asset distribution, please see the [Golem Docs](https://github.com/grrr-amsterdam/golem/wiki).
+Welcome to Garp! Garp is a framework and CMS built on top of Zend Framework.  
 
-To start a Garp project on your machine, see the [Golem quickstart guide](https://github.com/grrr-amsterdam/golem/wiki/quickstart).
+## Getting started
+
+To start a Garp project on your machine, check out the [Garp Scaffold](https://github.com/grrr-amsterdam/garp_scaffold) project. It lets you setup a blank project using `Composer`'s `create-project`.
+
+## Garp on the command-line
+
+Garp installs a `g` binary into `vendor/bin`. It helps you perform numerous tasks, such as asset distribution, cache clearing, adding users, shortcuts for `git-flow` or Amazon AWS.
+
+Related reading: 
+- [Command-line primer](https://github.com/grrr-amsterdam/garp3/wiki/cli)   
+- [List of cli commands](https://github.com/grrr-amsterdam/garp3/wiki/cli-commands)
 
 ## Running Garp projects
+
 The easiest way to start is to use our [Docker configuration for Garp 3](docker).
 
+## Upgrading from an old version?
+
+[The changelog](Changelist) will tell you exactly what to do.
+
+---------------------------
+
+Documentation roughly grouped into meaningful sections:
+
 ## Core
+
 [Models](models)
 
 [Spawn](spawn) — Model generator
