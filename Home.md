@@ -75,7 +75,7 @@ Documentation roughly grouped into meaningful sections:
 
 ## Meta
 
-[Migrating to Composer package](garp-composer)
+[Deployment](deployment)
 
 [Contributing](contributing)
 
@@ -90,6 +90,8 @@ Documentation roughly grouped into meaningful sections:
 [Changelist](changelist)
 
 [Troubleshooting](troubleshooting)
+
+[Migrating to Composer package](garp-composer)
 
 ## Frontend
 
