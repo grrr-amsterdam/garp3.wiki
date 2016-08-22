@@ -79,6 +79,8 @@ Documentation roughly grouped into meaningful sections:
 
 [Contributing](contributing)
 
+[Versioning](versioning)
+
 [Coding standards](coding-standards)
 
 [Setting up PHP CodeSniffer](php-codesniffer)
