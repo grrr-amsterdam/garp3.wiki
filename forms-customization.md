@@ -50,3 +50,17 @@ $form->addElement('html', 'h2', array(
 ));
 // Renders: <h2 class="foobar">feedback &amp; suggestions</h2>
 ```
+
+## Change the "required label suffix"
+
+```php
+class App_Form_EducationBooking extends Garp_Form {
+    protected $_defaultRequiredLabelSuffix = '⭐️';
+
+    public function init() {
+        parent::init();
+
+        // ...
+    }
+}
+```
