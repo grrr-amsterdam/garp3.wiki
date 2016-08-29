@@ -27,15 +27,15 @@ First off, you need a functional database. You can either start off with an empt
 
 #### Database without content
 * Make sure your Docker container is running (with `docker-compose up -d`).
-* Run `dock g spawn` to setup the database scheme and the MySQL views.
-* Run `dock g snippet create` to create essential text snippets (often necessary, not always).
+* Run `docker-compose run web g spawn` to setup the database scheme and the MySQL views.
+* Run `docker-compose run web g snippet create` to create essential text snippets (often necessary, not always).
 
 #### Database with content
 * Make sure your Docker container is running (with `docker-compose up -d`).
 * Place an `.sql` database dump (f.i. from the production database) in the root of your project directory.
 * Connect to the web server, then run the `mysql` client to import your database dump into the database server.
 ```
-$ dock bash
+$ docker-compose run web bash
 $ mysql -h db --password=secret -u root my_database < my_database_dump.sql
 ```
 Note that:
@@ -45,8 +45,8 @@ Note that:
 ### Frontend assets
 * If there is CSS or Javascript missing, you will need to build it:
 ```
-$ dock npm i
-$ dock gulp
+$ docker-compose run web npm i
+$ docker-compose run web gulp
 ```
 
 ## Running commands on the container
@@ -69,14 +69,19 @@ $ dock g spawn
 ```
 
 ### Logging into the container
-With the same shortcut, we can also open a shell session to our container:
+With the same 'run' command, we can also open a shell session to our web server container:
 ```
-$ dock bash
+$ docker-compose run web bash
 ```
 or if you want Fish shell:
 ```
-$ dock fish
+$ docker-compose run web fish
 ```
+Or connect to the database container instead:
+```
+$ docker-compose run db bash
+```
+(The names `web` and `db` correspond with container names configured in `docker-compose.yml`.
 
 ## Stopping the Docker environment
 * Use `docker-compose stop`, or
