@@ -54,18 +54,18 @@ Make sure you have the `dock` shortcut in your shell, as described in the [Docke
 From then on, you can run commands within the container directly with `dock [COMMAND]`.
 
 Get directory listing within the container:
-```bash
-$ dock ls
+```
+$ docker-compose run web ls
 ```
 
 Install NPM packages with the npm version installed in the container:
 ```
-$ dock npm i
+$ docker-compose run web npm i
 ```
 
 Run a Garp 'Spawn' command, generating models:
 ```
-$ dock g spawn
+$ docker-compose run web g spawn
 ```
 
 ### Logging into the container
