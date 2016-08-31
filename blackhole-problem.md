@@ -23,3 +23,4 @@ $cache = Zend_Cache::factory(
 );
 ```
 
+[Back to Troubleshooting](troubleshooting)
