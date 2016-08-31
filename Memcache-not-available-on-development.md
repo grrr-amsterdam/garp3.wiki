@@ -21,3 +21,5 @@ define('MEMCACHE_HOST', null);
 define('MEMCACHE_PORT', null);
 define('BASE_PATH', realpath(dirname(__FILE__) . '/..'));
 ```
+
+[Back to Troubleshooting](troubleshooting)
