@@ -5,6 +5,51 @@ For every (necessary) backward-incompatible Garp update we create a new tag, wit
 
 (not entirely semver-compatible, we know, but historically more compatible with how we came to Garp version 3 in the first place)
 
+## Version 3.10
+
+Asset URL generation has changed once more, as it has many times in the past.   
+Fortunately, is has been greatly simplified. There's no more attempted intelligence in constructing an s3 URL at either HTTPS or HTTP, with or without a bucket, on a custom domain, et cetera.
+
+All you have to do is configure:
+
+```
+cdn.baseUrl = "https://s3-eu-west-1.amazonaws.com/bucket"
+```
+
+That's it. Provide everything up to the paths that are fed to the `assetUrl` helper at runtime.  
+
+Note that nothing changed to the path manipulation logic, so versioning or hashing still works.  
+Also, local exceptions for assets are still allowed:
+
+```
+cdn.baseUrl = "https://s3-eu-west-1.amazonaws.com/bucket"
+cdn.css.location = "local"
+```
+
+This still puts CSS files on a relative path (`/css/base.css`) but uploaded files will be loaded from the external domain (`https://s3-eu-west-1.amazonaws.com/bucket/uploads/images/funny-monkey.gif`).
+
+## Version 3.9.61
+
+When memcached is configured, it HAS to be running, otherwise an exception is thrown. Sounds fair, right? In the past however, Garp would fallback to the `BlackHole` cache if Memcache was unavailable.   
+We want to be explicit in our behaviors rather than implicit, therefore this was changed. You can simply configure Memcached to be `NULL` and no connection attempts are made.
+
+```
+// @file application/configs/environment.php
+$memcachedPorts = array(
+    'production'  => 11211,
+    'staging'     => 11211,
+    'development' => null,
+    'testing'     => null
+);
+
+// @file tests/TestHelper.php
+define('APPLICATION_ENV', 'testing');
+define('MEMCACHE_HOST', null);
+define('MEMCACHE_PORT', null);
+```
+
+Note that this is not considered to be a breaking change because historically, all production and staging environments are configured correctly. It's only local development machines that are hurt by this. The fix is so easy that I trust devs to make quick work of this nuisance. 
+
 ## Version 3.9.40
 
 Tiny change that should not really affect you but might still: the cache directory for HTMLPurifier must be configured explicitly.
