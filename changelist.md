@@ -7,7 +7,7 @@ For every (necessary) backward-incompatible Garp update we create a new tag, wit
 
 ## Version 3.10
 
-Asset URL generation has changed once more, as it has many times in the past.   
+Asset URL generation has changed once more.
 Fortunately, is has been greatly simplified. There's no more attempted intelligence in constructing an s3 URL at either HTTPS or HTTP, with or without a bucket, on a custom domain, et cetera.
 
 All you have to do is configure:
