@@ -35,6 +35,7 @@ Documentation roughly grouped into meaningful sections:
 - [Spawn](spawn) — Model generator
 - [Routing](routing)
 - [Authentication](authentication)
+- [REST API](rest)
 - [Images](images)
 - [Snippets](snippets) — Loose fragments of content
 - [Internationalisation](internationalisation) — I18n
