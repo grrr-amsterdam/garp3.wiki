@@ -50,6 +50,26 @@ define('MEMCACHE_PORT', null);
 
 Note that this is not considered to be a breaking change because historically, all production and staging environments are configured correctly. It's only local development machines that are hurt by this. The fix is so easy that I trust devs to make quick work of this nuisance. 
 
+## Version 3.9.53
+
+Garp will look for `composer.phar` in the shared folder when deployed with Capistrano. If it's there, it will execute `composer install`. This allows you to put the entire `vendor` folder inside `.gitignore`.
+
+[Take a look at this script to find out how to install Composer on the server](https://getcomposer.org/doc/faqs/how-to-install-composer-programmatically.md)
+
+Note: in a clustered environment every webserver should have its own `composer.phar`.  
+Also: development machines are pretty rad and run things like PHP 7. Webservers sometimes are kinda wack and run things like PHP 5.3.
+
+You can configure the following in `composer.json` to make sure you never install dependencies that cannot run in the target environment:
+
+```
+"config": {
+  "platform": {
+    "php": "5.3.3"
+  }
+}
+
+```
+
 ## Version 3.9.40
 
 Tiny change that should not really affect you but might still: the cache directory for HTMLPurifier must be configured explicitly.
