@@ -111,3 +111,11 @@ DELETE /g/content/api/v1/Event/12345/Theme/12345
 ```
 
 Destroy a relation between two records.
+
+## Special requests
+
+Get a dictionary of translatable strings from:
+
+```
+GET /g/content/api/v1/dictionary 
+```
