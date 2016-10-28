@@ -103,7 +103,7 @@ assets.js.root = "/js/src"
 assets.js.build = "/js/build/prod"
 ```
 
-*Make sure that je new js build path is also updated in the gulpfile!*
+:exclamation: *Make sure that je new js build path is also updated in the gulpfile!*
 
 That's it! You're done. ☕ 
 
