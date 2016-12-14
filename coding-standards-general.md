@@ -230,9 +230,15 @@ function getBreakfast() {
 }
 ```
 
-### Don't abbreviate
+## Don't abbreviate
 
 In general, prefer longer variable and method names over short variable names. 
 This is not algebra, we're not trying to find `x`. 
 
 Usually there's a proper semantic name for whatever value you're working with.
+
+## Comments
+
+Comments are added with the best of intentions, obviously. But take a moment to consider wether you can make the code self-explanatory before adding a comment. Maybe your variable names are ambiguous? Maybe your function parameters can be made a little bit more clear?
+
+If you absolutely must, write a clear comment, use proper capitalisation and punctuation. We're not bloody animals.
