@@ -20,7 +20,7 @@ v3.9.22
 ```
 git flow release start v3.9.23
 ```
-Note that we don't strictly follow semver and only ever update the minor number for breaking changes. The major version is tight to 3 because the project is called Garp 3. `¯\_(ツ)_/¯`
+Note that we don't strictly follow semver and only ever update the minor number for breaking changes. The major version is tied to 3 because the project is called Garp 3. `¯\_(ツ)_/¯`
 
 - Within the release branch, increment and commit semver:
 ```
