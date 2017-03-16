@@ -1,5 +1,5 @@
 # Changelist Garp 3
-Here we keep track backward-incompatible refactoring.
+Here we keep track of backward-incompatible changes.
 
 For every (necessary) backward-incompatible Garp update we create a new tag, with an incremented minor version number.
 
