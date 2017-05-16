@@ -92,7 +92,7 @@ $ docker exec -it [project]_web_1 g spawn
 ```
 
 ### Logging into the container
-With the same 'run' command, we can also open a shell session to our web server container:
+With the same `exec` command, we can also open a shell session to our web server container:
 ```
 $ docker exec -it [project]_web_1 bash
 ```
