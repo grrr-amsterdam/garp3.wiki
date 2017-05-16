@@ -52,6 +52,7 @@ $ docker exec -it [project]_web_1 gulp
 ## Running commands on the container
 There are two ways of running commands in a Docker context.
 
+### On a running container
 ```
 $ docker exec -it [project]_web_1 [command]
 ```
@@ -61,6 +62,8 @@ $ docker exec -it example_web_1 bash
 $ docker exec -it example_web_1 g spawn
 ```
 This is the most efficient way, it will execute on the running container.
+
+### On a new container
 You can also spin up a new 'web' container for a one-off command:
 ```
 $ docker-compose run web [command]
@@ -72,6 +75,7 @@ $ docker-compose run web bash
 ```
 This takes up its own resources (thus slower and less efficient) and you can not control the running instance in this way. But it provides an isolated environment and easy syntax.
 
+### Examples
 Get directory listing within the container:
 ```
 $ docker exec -it [project]_web_1 ls
