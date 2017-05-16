@@ -27,15 +27,15 @@ First off, you need a functional database. You can either start off with an empt
 
 #### Database without content
 * Make sure your Docker container is running (with `docker-compose up -d`).
-* Run `docker-compose run web g spawn` to setup the database scheme and the MySQL views.
-* Run `docker-compose run web g snippet create` to create essential text snippets (often necessary, not always).
+* Run `docker exec -it [project]_web_1 g spawn` to setup the database scheme and the MySQL views.
+* Run `docker exec -it [project]_web_1 g snippet create` to create essential text snippets (often necessary, not always).
 
 #### Database with content
 * Make sure your Docker container is running (with `docker-compose up -d`).
 * Place an `.sql` database dump (f.i. from the production database) in the root of your project directory.
 * Connect to the web server, then run the `mysql` client to import your database dump into the database server.
 ```
-$ docker-compose run web bash
+$ docker exec -it [project]_web_1 bash
 $ mysql -h db --password=secret -u root my_database < my_database_dump.sql
 ```
 Note that:
@@ -45,41 +45,60 @@ Note that:
 ### Frontend assets
 * If there is CSS or Javascript missing, you will need to build it:
 ```
-$ docker-compose run web npm i
-$ docker-compose run web gulp
+$ docker exec -it [project]_web_1 npm i
+$ docker exec -it [project]_web_1 gulp
 ```
 
 ## Running commands on the container
-Make sure you have the `dock` shortcut in your shell, as described in the [Docker setup](docker-setup).
-From then on, you can run commands within the container directly with `dock [COMMAND]`.
+There are two ways of running commands in a Docker context.
+
+```
+$ docker exec -it [project]_web_1 [command]
+```
+For instance:
+```
+$ docker exec -it example_web_1 bash
+$ docker exec -it example_web_1 g spawn
+```
+This is the most efficient way, it will execute on the running container.
+You can also spin up a new 'web' container for a one-off command:
+```
+$ docker-compose run web [command]
+```
+For instance:
+```
+$ docker-compose run web bash
+$ docker-compose run web bash
+```
+This takes up its own resources (thus slower and less efficient) and you can not control the running instance in this way. But it provides an isolated environment and easy syntax.
 
 Get directory listing within the container:
 ```
-$ docker-compose run web ls
+$ docker exec -it [project]_web_1 ls
 ```
 
 Install NPM packages with the npm version installed in the container:
 ```
-$ docker-compose run web npm i
+$ docker exec -it [project]_web_1 npm i
 ```
 
 Run a Garp 'Spawn' command, generating models:
 ```
-$ docker-compose run web g spawn
+$ docker exec -it [project]_web_1 g spawn
 ```
 
 ### Logging into the container
 With the same 'run' command, we can also open a shell session to our web server container:
 ```
-$ docker-compose run web bash
+$ docker exec -it [project]_web_1 bash
 ```
 or if you want Fish shell:
 ```
-$ docker-compose run web fish
+$ docker exec -it [project]_web_1 fish
 ```
 Or connect to the database container instead:
 ```
-$ docker-compose run db bash
+$ docker exec -it [project]_db_1 bash
 ```
 (The names `web` and `db` correspond with container names configured in `docker-compose.yml`.
 
