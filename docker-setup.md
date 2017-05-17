@@ -18,7 +18,10 @@ Be sure to have it installed with one of these methods:
 ```bash
 $ bundle install
 ```
-Install Bundler if you don't have it yet: `gem install bundler`.
+Install Bundler if you don't have it yet:
+```bash
+$ gem install bundler
+```
 
 ### One-off
 ```bash
