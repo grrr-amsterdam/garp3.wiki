@@ -22,13 +22,13 @@ Include it in your `Gemfile`:
 ```
 gem 'docker-sync', '~> 0.4.6'
 ```
-Then use Bundler to install your Ruby dependencies:
-```bash
-$ bundle install
-```
 Install Bundler if you don't have it yet:
 ```bash
 $ gem install bundler
+```
+Then use Bundler to install your Ruby dependencies:
+```bash
+$ bundle install
 ```
 
 ## Optional: the `dock` shortcut to run Docker commands
