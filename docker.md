@@ -17,22 +17,12 @@ In case you run into problems, refer to the [Docker troubleshooting](docker-trou
 
 ## Starting up the Docker containers
 * `cd` into to the project directory.
-* Start the cluster with one of the methods below
-* Now you can run the site on [localhost](http://localhost), or a custom hostname you have defined in `/etc/hosts`, pointing to `127.0.0.1`.
-
-
-### With log output
+* Start `docker-sync` and fire up the Docker Compose cluster:
 ```bash
 $ docker-sync-stack start
 ```
 This will start `docker-sync` and then spin up the virtual instances, returning the log output of all containers (both database and web server) directly into your terminal.
-
-### Daemon / background mode
-```bash
-$ docker-sync start
-$ docker-compose up -d
-```
-This will run the Docker cluster in daemon mode, if you want your command prompt back and don't need full debug info in your terminal.
+* Now you can run the site on [localhost](http://localhost), or a custom hostname you have defined in `/etc/hosts`, pointing to `127.0.0.1`.
 
 
 ## Preparing the project
@@ -40,7 +30,7 @@ This will run the Docker cluster in daemon mode, if you want your command prompt
 First off, you need a functional database. You can either start off with an empty database, or use a dump from the (production) database server.
 
 #### Database without content
-* Make sure your Docker container is running (with `docker-compose up -d`).
+* Make sure your Docker container is running (with `docker-sync-stack start`).
 * Run `docker exec -it [project]_web_1 g spawn` to setup the database scheme and the MySQL views.
 * Run `docker exec -it [project]_web_1 g snippet create` to create essential text snippets (often necessary, not always).
 
