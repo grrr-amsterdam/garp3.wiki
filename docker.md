@@ -25,14 +25,13 @@ This will start `docker-sync` and fire up the Docker Compose cluster, returning 
 ## Preparing the project
 ### Database
 First off, you need a functional database. You can either start off with an empty database, or use a dump from the (production) database server.
+Then, make sure your Docker container is running (with `docker-sync-stack start`).
 
 #### Database without content
-* Make sure your Docker container is running (with `docker-sync-stack start`).
 * Run `docker exec -it [project]_web_1 g spawn` to setup the database scheme and the MySQL views.
 * Run `docker exec -it [project]_web_1 g snippet create` to create essential text snippets (often necessary, not always).
 
 #### Database with content
-* Make sure your Docker container is running (with `docker-compose up -d`).
 * Place an `.sql` database dump (f.i. from the production database) in the root of your project directory.
 * Connect to the web server, then run the `mysql` client to import your database dump into the database server.
 ```
@@ -111,3 +110,4 @@ $ docker exec -it [project]_db_1 bash
 * Use `docker-compose stop`, or
 * Use `docker-compose down` if you want to recreate your containers.
 Your database data will persist, since it's stored in it's own container.
+* Use `docker-sync-stack clean` to manually clean the file sync stack.
