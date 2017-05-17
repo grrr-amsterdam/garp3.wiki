@@ -15,6 +15,7 @@ In case you run into problems, refer to the [Docker troubleshooting](docker-trou
 [Stopping](#stopping-the-docker-environment)
 
 
+## The `dock` shortcut
 The commands below assume you have the `dock` shortcut in place, as described in the [Docker setup](docker-setup) instructions. If you don't have that, use:
 ```bash
 docker exec -it [project]_web_1 [command]
