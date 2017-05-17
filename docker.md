@@ -41,7 +41,7 @@ Then, make sure your Docker container is running (with `docker-sync-stack start`
 #### Database with content
 * Place an `.sql` database dump (f.i. from the production database) in the root of your project directory.
 * Connect to the web server, then run the `mysql` client to import your database dump into the database server.
-```
+```bash
 $ dock bash
 $ mysql -h db --password=secret -u root my_database < my_database_dump.sql
 ```
@@ -51,7 +51,7 @@ Note that:
 
 ### Frontend assets
 * If there is CSS or Javascript missing, you will need to build it:
-```
+```bash
 $ dock npm i
 $ dock gulp
 ```
@@ -60,55 +60,56 @@ $ dock gulp
 There are two ways of running commands in a Docker context.
 
 ### On a running container
-```
+```bash
 $ dock [command]
 ```
 Which is short for:
-```
+```bash
 $ docker exec -it [project]_web_1 [command]
 ```
 This is the most efficient way, it will execute on the running container.
 
 ### On a new container
 You can also spin up a new 'web' container for a one-off command:
-```
+```bash
 $ docker-compose run web [command]
 ```
 This takes up its own resources (thus slower and less efficient) and you can not control the running instance in this way. But it provides an isolated environment and easy syntax.
 
 ### Examples
 Get directory listing within the container:
-```
+```bash
 $ dock ls
 ```
 
 Install NPM packages with the npm version installed in the container:
-```
+```bash
 $ dock npm i
 ```
 
 Run a Garp 'Spawn' command, generating models:
-```
+```bash
 $ dock g spawn
 ```
 
 ### Logging into the container
 With the same `exec` command, we can also open a shell session to our web server container:
-```
+```bash
 $ dock bash
 ```
 or if you want Fish shell:
-```
+```bash
 $ dock fish
 ```
 Or connect to the database container instead:
-```
+```bash
 $ docker exec -it [project]_db_1 bash
 ```
 The names `web` and `db` correspond with container names configured in `docker-compose.yml`, `web_1` is incorporated in the `dock` shortcut.
 
 ## Stopping the Docker environment
-* Use `docker-compose stop`, or
-* Use `docker-compose down` if you want to recreate your containers.
-Your database data will persist, since it's stored in it's own container.
-* Use `docker-sync-stack clean` to manually clean the file sync stack.
+Stop the cluster:
+```bash
+$ docker-compose stop
+```
+If this somehow doesn't work, see our chapter on [docker-troubleshooting](Docker troubleshooting).
