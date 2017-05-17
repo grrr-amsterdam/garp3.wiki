@@ -13,11 +13,11 @@ To improve performance during development with Docker, we use the `docker-sync` 
 Be sure to have it installed with one of these methods:
 
 ### Bundler
-* Include it in your `Gemfile`:
+Include it in your `Gemfile`:
 ```
 gem 'docker-sync', '~> 0.4.6'
 ```
-* Use Bundler to install your Ruby dependencies:
+Then use Bundler to install your Ruby dependencies:
 ```bash
 $ bundle install
 ```
