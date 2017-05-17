@@ -17,11 +17,8 @@ In case you run into problems, refer to the [Docker troubleshooting](docker-trou
 
 ## Starting up the Docker containers
 * `cd` into to the project directory.
-* Start `docker-sync` and fire up the Docker Compose cluster:
-```bash
-$ docker-sync-stack start
-```
-This will start `docker-sync` and then spin up the virtual instances, returning the log output of all containers (both database and web server) directly into your terminal.
+* `$ docker-sync-stack start`
+This will start `docker-sync` and fire up the Docker Compose cluster, returning the log output of all containers (both database and web server) directly into your terminal.
 * Now you can run the site on [localhost](http://localhost), or a custom hostname you have defined in `/etc/hosts`, pointing to `127.0.0.1`.
 
 
