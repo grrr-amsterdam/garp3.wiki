@@ -50,12 +50,14 @@ $ dock g snippet create
 ```
 
 ### Bash
+For in your `~/.bash_profile`:
 ```bash
 function dock {
     docker exec -it ${PWD##*/}_web_1 "$@"
 }
 ```
 ### Fish
+Add this function with `funced dock` and then save with `funcsave dock`.
 ```
 function dock
     docker exec -it (basename $PWD)_web_1 $argv
