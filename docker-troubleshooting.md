@@ -7,6 +7,29 @@ To stop those on a default OSX install:
 $ sudo apachectl stop
 $ mysql.server stop
 ```
+Or if there's another Docker Compose instance running, `cd` to that project dir and shut down the cluster:
+```bash
+$ docker-compose stop
+```
+
+## Everything SNAFU
+If a machine is stuck and won't shut down, try stopping all containers first.
+Then restart the Docker Compose cluster.
+(Remove the dollar signs for Fish shell)
+
+```bash
+$ docker-compose stop
+$ docker stop $(docker ps -a -q)
+$ docker-sync-stack start
+```
+
+If everything is still failing and you're close to insanity, you can try this hardcore method. Be prepared to lose all of your (database) data though:
+```bash
+$ docker stop $(docker ps -a -q)
+$ docker rm -f $(docker ps -a -q)
+$ docker rmi -f $(docker images -q)
+$ docker system prune
+```
 
 ## Old version of the Docker image
 To enforce a pull of the latest used Docker images:
@@ -32,25 +55,6 @@ Solution is to compile again inside the container:
 Does the database tell you this during startup of your Docker image?
 This is caused by a permission error on the mounted data volume. If this happens, please report it to us, with instructions on how to reproduce it.
 As a workaround, you can delete `application/data/docker/*` and restart the server, which will empty the database and force MySQL to reinitialize.
-
-## Everything SNAFU
-If a machine is stuck and won't shut down, try stopping all containers first.
-Then restart the Docker Compose cluster.
-(Remove the dollar signs for Fish shell)
-
-```bash
-$ docker-compose stop
-$ docker stop $(docker ps -a -q)
-$ docker-sync-stack start
-```
-
-If everything is still failing and you're close to insanity, you can try this hardcore method. Be prepared to lose all of your (database) data though:
-```bash
-$ docker stop $(docker ps -a -q)
-$ docker rm -f $(docker ps -a -q)
-$ docker rmi -f $(docker images -q)
-$ docker system prune
-```
 
 ## It works on my host, but not in Docker
 Something is happening and it seems to be specifically tied to the Docker setup?
