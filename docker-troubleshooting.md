@@ -35,12 +35,13 @@ As a workaround, you can delete `application/data/docker/*` and restart the serv
 
 ## Everything SNAFU
 If a machine is stuck and won't shut down, try stopping all containers first:
-in Bash:
+
+### In Bash:
 ```bash
 $ docker-compose stop
 $ docker stop $(docker ps -a -q)
 ```
-in Fish shell:
+### In Fish shell:
 ```bash
 $ docker-compose stop
 $ docker stop (docker ps -a -q)
