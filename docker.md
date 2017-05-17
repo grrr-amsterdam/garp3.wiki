@@ -36,6 +36,7 @@ Then, make sure your Docker container is running (with `docker-sync-stack start`
 #### Database without content
 * Run `dock g spawn` to setup the database scheme and the MySQL views.
 * Run `dock g snippet create` to create essential text snippets (often necessary, not always).
+* Run `dock g spawn --e=testing` and `dock g snippet create --e=testing` to prepare the unit testing database.
 
 #### Database with content
 * Place an `.sql` database dump (f.i. from the production database) in the root of your project directory.
