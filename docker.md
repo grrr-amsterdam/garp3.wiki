@@ -16,7 +16,11 @@ In case you run into problems, refer to the [Docker troubleshooting](docker-trou
 
 
 ## Preparing the project
-The commands below assume you have the `dock` shortcut in place, as described in the [Docker setup](docker-setup) instructions. If you don't have that, use `docker exec -it [project]_web_1 [command]` instead of `dock [command]`.
+The commands below assume you have the `dock` shortcut in place, as described in the [Docker setup](docker-setup) instructions. If you don't have that, use:
+```bash
+docker exec -it [project]_web_1 [command]
+```
+instead of `dock [command]`.
 
 ## Starting up the Docker containers
 * `cd` into to the project directory.
