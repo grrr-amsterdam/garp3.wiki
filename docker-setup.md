@@ -31,7 +31,7 @@ $ gem install bundler
 $ gem install docker-sync
 ```
 
-## Optional: Shortcut to run Docker commands
+## Optional: the `dock` shortcut to run Docker commands
 Install the shortcut below in your shell to shorten the syntax to run commands on your running `web` container.
 Now, instead of:
 ```bash
