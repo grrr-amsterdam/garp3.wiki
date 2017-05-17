@@ -17,9 +17,23 @@ In case you run into problems, refer to the [Docker troubleshooting](docker-trou
 
 ## Starting up the Docker containers
 * `cd` into to the project directory.
-* Run `docker-compose up`, which will start up the virtual instances, returning the log output of all containers (both database and web server) directly in your screen.
-* Or use `docker-compose up -d` instead, to run in daemon mode, if you want your command prompt back and don't need full debug info in your terminal.
+* Start the cluster with one of the methods below
 * Now you can run the site on [localhost](http://localhost), or a custom hostname you have defined in `/etc/hosts`, pointing to `127.0.0.1`.
+
+
+### With log output
+```bash
+$ docker-sync-stack start
+```
+This will start `docker-sync` and then spin up the virtual instances, returning the log output of all containers (both database and web server) directly into your terminal.
+
+### Daemon / background mode
+```bash
+$ docker-sync start
+$ docker-compose up -d
+```
+This will run the Docker cluster in daemon mode, if you want your command prompt back and don't need full debug info in your terminal.
+
 
 ## Preparing the project
 ### Database
