@@ -12,7 +12,12 @@ Make sure the happy little whale is running in your task bar.
 To improve performance during development with Docker, we use the `docker-sync` Ruby gem.
 Be sure to have it installed with one of these methods:
 
-### Bundler
+### Method 1: One-off
+```bash
+$ gem install docker-sync
+```
+
+### Method 2: Bundler
 Include it in your `Gemfile`:
 ```
 gem 'docker-sync', '~> 0.4.6'
@@ -24,11 +29,6 @@ $ bundle install
 Install Bundler if you don't have it yet:
 ```bash
 $ gem install bundler
-```
-
-### One-off
-```bash
-$ gem install docker-sync
 ```
 
 ## Optional: the `dock` shortcut to run Docker commands
