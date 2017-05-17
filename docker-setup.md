@@ -20,3 +20,34 @@ Be sure to have it installed with one of these methods:
 ```bash
 $ gem install docker-sync
 ```
+
+## Optional: Shortcut to run Docker commands
+Install the shortcut below in your shell to shorten the syntax to run commands on your running `web` container.
+Now, instead of:
+```bash
+$ docker exec -it myproject_web_1 [command]
+```
+You can run:
+```bash
+$ dock [command]
+```
+For instance:
+```bash
+$ dock ls
+$ dock bash
+$ dock g spawn
+$ dock g snippet create
+```
+
+### Bash
+```bash
+function dock {
+    docker exec -it ${PWD##*/}_web_1 "$@"
+}
+```
+### Fish
+```
+function dock
+    docker exec -it (basename $PWD)_web_1 $argv
+end
+```
