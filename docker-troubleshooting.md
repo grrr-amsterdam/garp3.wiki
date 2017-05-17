@@ -14,7 +14,7 @@ $ docker-compose stop
 
 ## Everything SNAFU
 If a machine is stuck and won't shut down, try stopping all containers first.
-Then restart the Docker Compose cluster.
+Then restart the Docker Compose cluster. You shouldn't be losing any data this way.
 
 _Remove the dollar signs for Fish shell._
 
