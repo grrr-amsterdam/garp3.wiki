@@ -33,7 +33,7 @@ $ docker rmi -f $(docker images -q)
 $ docker system prune
 ```
 
-## Old version of the Docker image
+## Old version of a Docker image
 To enforce a pull of the latest used Docker images:
 ```
 $ docker-compose pull
