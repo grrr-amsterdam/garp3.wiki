@@ -34,28 +34,23 @@ This is caused by a permission error on the mounted data volume. If this happens
 As a workaround, you can delete `application/data/docker/*` and restart the server, which will empty the database and force MySQL to reinitialize.
 
 ## Everything SNAFU
-If a machine is stuck and won't shut down, try stopping all containers first:
+If a machine is stuck and won't shut down, try stopping all containers first.
+Then restart the Docker Compose cluster.
+(Remove the dollar signs for Fish shell)
 
-### In Bash:
 ```bash
 $ docker-compose stop
 $ docker stop $(docker ps -a -q)
+$ docker-sync-stack start
 ```
-### In Fish shell:
-```bash
-$ docker-compose stop
-$ docker stop (docker ps -a -q)
-```
-Then restart the Docker Compose cluster.
 
-If everything is still failing and you're pulling your hair out, you can try this hardcore method, but be prepared to lose all of your (database) data:
+If everything is still failing and you're close to insanity, you can try this hardcore method. Be prepared to lose all of your (database) data though:
 ```bash
 $ docker stop $(docker ps -a -q)
 $ docker rm -f $(docker ps -a -q)
 $ docker rmi -f $(docker images -q)
 $ docker system prune
 ```
-(remove the dollar signs for Fish shell)
 
 ## It works on my host, but not in Docker
 Something is happening and it seems to be specifically tied to the Docker setup?
