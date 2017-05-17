@@ -15,7 +15,8 @@ $ docker-compose stop
 ## Everything SNAFU
 If a machine is stuck and won't shut down, try stopping all containers first.
 Then restart the Docker Compose cluster.
-(Remove the dollar signs for Fish shell)
+
+_Remove the dollar signs for Fish shell._
 
 ```bash
 $ docker-compose stop
