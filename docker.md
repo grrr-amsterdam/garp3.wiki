@@ -62,23 +62,12 @@ Which is short for:
 ```
 $ docker exec -it [project]_web_1 [command]
 ```
-For instance:
-```
-$ dock bash
-$ dock g spawn
-$ dock g test
-```
 This is the most efficient way, it will execute on the running container.
 
 ### On a new container
 You can also spin up a new 'web' container for a one-off command:
 ```
 $ docker-compose run web [command]
-```
-For instance:
-```
-$ docker-compose run web bash
-$ docker-compose run web g spawn
 ```
 This takes up its own resources (thus slower and less efficient) and you can not control the running instance in this way. But it provides an isolated environment and easy syntax.
 
