@@ -4,9 +4,9 @@ First, make sure you followed our [Docker setup](docker-setup) instructions.
 In case you run into problems, refer to the [Docker troubleshooting](docker-troubleshooting).
 
 # Usage
-[Starting up the containers](#starting-up-the-docker-containers)
-
 [Preparing the project](#preparing-the-project)
+
+[Starting up the containers](#starting-up-the-docker-containers)
 
 [Running commands](#running-commands-on-the-container)
 
@@ -15,15 +15,14 @@ In case you run into problems, refer to the [Docker troubleshooting](docker-trou
 [Stopping](#stopping-the-docker-environment)
 
 
+## Preparing the project
+The commands below assume you have the `dock` shortcut in place, as described in the [Docker setup](docker-setup) instructions. If you don't have that, use `docker exec -it [project]_web_1 [command]` instead of `dock [command]`.
+
 ## Starting up the Docker containers
 * `cd` into to the project directory.
 * Run `docker-sync-stack start`
 This will start `docker-sync` and fire up the Docker Compose cluster, returning the log output of all containers (both database and web server) directly into your terminal.
 * Now you can run the site on [localhost](http://localhost), or a custom hostname you have defined in `/etc/hosts`, pointing to `127.0.0.1`.
-
-
-## Preparing the project
-The commands below assume you have the `dock` shortcut in place, as described in the [Docker setup](docker-setup) instructions. If you don't have that, use `docker exec -it [project]_web_1 [command]` instead of `dock [command]`.
 
 ### Database
 First off, you need a functional database. You can either start off with an empty database, or use a dump from the (production) database server.
