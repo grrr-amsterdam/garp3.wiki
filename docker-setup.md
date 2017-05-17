@@ -56,7 +56,7 @@ function dock {
     docker exec -it ${PWD##*/}_web_1 "$@"
 }
 ```
-### Fish
+### Fish shell
 Add this function with `funced dock` and then save with `funcsave dock`.
 ```
 function dock
