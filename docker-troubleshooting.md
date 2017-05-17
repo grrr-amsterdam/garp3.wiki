@@ -23,7 +23,7 @@ Solution is to compile again inside the container:
 
 ## Can't reach host
 * Is Docker running?
-* Are you using the right IP address? In the beta client this is `localhost` by default, in the older client this is `192.168.99.100`.
+* Are you using the right IP address? In the Docker for Mac (beta / edge) client this is `localhost` by default, in the older Docker-machine client this is `192.168.99.100`.
 
 ## MySQL error
 ```
