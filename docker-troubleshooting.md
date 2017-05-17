@@ -24,9 +24,10 @@ $ docker stop $(docker ps -a -q)
 $ docker-sync-stack start
 ```
 
-If everything is still failing and you're close to insanity, you can try this hardcore method. Be prepared to lose all of your (database) data though:
+If everything is still failing and you're close to insanity, you can try this collection of hardcore methods. Be prepared to lose all of your (database) data though:
 ```bash
 $ docker-compose stop
+$ docker-sync-stack clean
 $ docker stop $(docker ps -a -q)
 $ docker rm -f $(docker ps -a -q)
 $ docker rmi -f $(docker images -q)
