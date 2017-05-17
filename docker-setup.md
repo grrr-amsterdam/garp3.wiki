@@ -7,3 +7,10 @@ https://beta.docker.com
 
 ## Start the Docker client
 Make sure the happy little whale is running in your task bar.
+
+## Docker-sync
+To improve performance during development with Docker, we use the `docker-sync` Ruby gem.
+Be sure to have it installed with `gem install docker-sync`.
+Or:
+* Include it in your `Gemfile`: `gem 'docker-sync', '~> 0.4.6'`
+* Use `bundle install` to install your Ruby dependencies.
