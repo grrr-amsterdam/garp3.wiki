@@ -17,4 +17,6 @@ Be sure to have it installed with one of these methods:
 * Use `bundle install` to install your Ruby dependencies.
 
 ### One-off
-`$ gem install docker-sync`
+```bash
+$ gem install docker-sync
+```
