@@ -112,4 +112,4 @@ Stop the cluster:
 ```bash
 $ docker-compose stop
 ```
-If this somehow doesn't work, see our chapter on [Docker troubleshooting](docker-troubleshooting).
+If this somehow doesn't work, see our chapter on [Docker troubleshooting](docker-troubleshooting#everything-snafu).
