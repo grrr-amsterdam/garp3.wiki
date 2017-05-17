@@ -50,11 +50,12 @@ Then restart the Docker Compose cluster.
 
 If everything is still failing and you're pulling your hair out, you can try this hardcore method, but be prepared to lose all of your (database) data:
 ```bash
-$ docker stop (docker ps -a -q)
-$ docker rm -f (docker ps -a -q)
-$ docker rmi -f (docker images -q)
+$ docker stop $(docker ps -a -q)
+$ docker rm -f $(docker ps -a -q)
+$ docker rmi -f $(docker images -q)
 $ docker system prune
 ```
+(remove the dollar signs for Fish shell)
 
 ## It works on my host, but not in Docker
 Something is happening and it seems to be specifically tied to the Docker setup?
