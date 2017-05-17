@@ -14,7 +14,11 @@ Be sure to have it installed with one of these methods:
 
 ### Bundler
 * Include it in your `Gemfile`: `gem 'docker-sync', '~> 0.4.6'`
-* Use `bundle install` to install your Ruby dependencies.
+* Use Bundler to install your Ruby dependencies:
+```bash
+$ bundle install
+```
+Install Bundler if you don't have it yet: `gem install bundler`.
 
 ### One-off
 ```bash
