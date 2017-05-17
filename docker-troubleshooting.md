@@ -24,6 +24,7 @@ $ docker stop $(docker ps -a -q)
 $ docker-sync-stack start
 ```
 
+### Snafu'er than Snafu ☠️
 If everything is still failing and you're close to insanity, you can try this collection of hardcore methods. Be prepared to lose all of your (database) data though:
 ```bash
 $ docker-compose stop
