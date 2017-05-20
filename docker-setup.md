@@ -58,7 +58,7 @@ function dock {
 ```
 ### Fish shell
 Add this function with `funced dock` and then save with `funcsave dock`.
-```
+```bash
 function dock
     docker exec -it (basename $PWD)_web_1 $argv
 end
