@@ -5,35 +5,39 @@ We're always happy to merge good ideas.
 
 ## Workflow for anyone with writing access
 
-Garp3 follows the [git flow model](http://nvie.com/posts/a-successful-git-branching-model/), so features can be merged into `develop` using the `git flow` cli tool. (I recommend this one: https://github.com/petervanderdoes/gitflow-avh)
+(_Note: Garp no longer uses the GitFlow model as per 22 May 2017. The `develop` branch is deprecated.)
+
+Garp3 follows the [OneFlow model](http://endoflineblog.com/oneflow-a-git-branching-model-and-workflow).
 
 In order to publish new changes to Packagist the workflow would be something like:
 
-- Make sure `develop` and `master` are both up to date with `origin` by pulling from both branches.
-- Start in branch `develop`.
-- Make note of the current semver:
-```
-$ semver
-v3.9.22
-```
-- From `develop`, start a new release branch, increasing semver appropriately:
-```
-git flow release start v3.9.23
-```
-Note that we don't strictly follow semver and only ever update the minor number for breaking changes. The major version is tied to 3 because the project is called Garp 3. `¯\_(ツ)_/¯`
+- Make sure `master` is up to date with `origin` by pulling it.
+- Make note of the latest tag by doing `git tag --sort=v:refname`.
+- Start a release branch if you have stuff to finish and want to free up `master` to your colleagues, but that's optional.
+- When the release branch is done, tag it with `git tag <increment-of-previously-noted-tag>`
+- Merge the release branch.
+- Delete the release branch.
 
-- Within the release branch, increment and commit semver:
+For example:
+
 ```
-semver inc patch
-git commit -am 'Incremented version'
-```
-- Finish the release branch and push changes. Note that it's *VERY IMPORTANT* to push the tags, otherwise Packagist won't publish the new release. The `--push` flag of the AVH version of `git flow` takes care of this for you.
-```
-git flow release finish --push
-```
-Note that the `-m` argument can be used to save yourself one interactive commit message. In a fish shell, this is the most automatic way to finish the release branch:
-```
-git flow release finish -m (semver) --push
+# start the release branch
+git checkout -b release/v2.3.0
+
+# finish the release branch
+git checkout release/v3.3.0
+git tag v3.3.0
+git checkout master
+git merge release/v3.3.0
+git push --tags origin master
+
+# delete branch locally
+git branch -d release/v3.3.0
 ```
 
-That's it! `git flow` will have pushed your branches and tags at this point and the Github webhook will notify Packagist of the changes. Sometimes it takes a minute but after that you should be able to `composer update` and get a brand new Garp inside your project.
+If you have pushed the release branch to the remote, use the following to delete it:
+
+```
+git push origin :release/v2.3.0
+```
+(note the colon in front of the branch name, which deletes it)
