@@ -5,6 +5,26 @@ For every (necessary) backward-incompatible Garp update we create a new tag, wit
 
 (not entirely semver-compatible, we know, but historically more compatible with how we came to Garp version 3 in the first place)
 
+## Version 3.11
+
+Previously, we used a boolean in `Zend_Registry` to indicate CMS context:
+
+```php
+Zend_Registry::set('CMS', true);
+```
+
+This setting is _deprecated_. Garp now happily continues life with one less global variable to worry about.
+
+If you want to know if a model's being used in CMS context, you can access the new `isCmsContext` method of `Garp_Model_Db`. For instance in a behavior's callback:
+
+```php
+function afterFetch($args) {
+  $model = $args[0];
+  $isCms = $model->isCmsContext();
+}
+```
+If your app uses `Zend_Registry::get('CMS')` it will need to refactor that bit.
+
 ## Version 3.10
 
 Asset URL generation has changed once more.
