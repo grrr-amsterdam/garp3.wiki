@@ -69,6 +69,7 @@ Documentation roughly grouped into meaningful sections:
 - [Changelist](changelist)
 - [Troubleshooting](troubleshooting)
 - [Migrating to Composer package](garp-composer)
+- [Moving to .env configured setup](dotenv)
 
 ## Frontend
 
