@@ -23,7 +23,7 @@ The easiest way to start is to use our [Docker configuration for Garp 3](docker)
 
 ## Upgrading from an old version?
 
-- [The changelog](Changelist) will tell you exactly what to do.
+- The [changelog](https://github.com/grrr-amsterdam/garp3/blob/master/CHANGELOG.md) will tell you exactly what to do.
 
 ---------------------------
 
