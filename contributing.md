@@ -5,7 +5,7 @@ We're always happy to merge good ideas.
 
 ## Workflow for anyone with writing access
 
-(_Note: Garp no longer uses the GitFlow model as per 22 May 2017. The `develop` branch is deprecated.)
+(_Note:_ Garp no longer uses the GitFlow model as per 22 May 2017. The `develop` branch is deprecated.)
 
 Garp3 follows the [OneFlow model](http://endoflineblog.com/oneflow-a-git-branching-model-and-workflow).
 
