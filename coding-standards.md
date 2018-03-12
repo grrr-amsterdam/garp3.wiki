@@ -1,7 +1,1 @@
-[General coding standards](coding-standards-general)
-
-[Javascript coding standards](coding-standards-js)
-
-[PHP coding standards](coding-standards-php)
-
-[HTML/CSS coding standards](coding-standards-html-css)
+Please refer to our [general coding standards](https://github.com/grrr-amsterdam/guidelines/tree/master/coding-standards), which are platform agnostic.
