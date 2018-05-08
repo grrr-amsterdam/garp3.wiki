@@ -10,7 +10,7 @@ Any following version works better.
 * `ctype`
 * `dom`
 * `mbstring`
-* `memcache`
+* `memcached`
 * `pcre`
 * `pdo`
 * `pdo_mysql`
