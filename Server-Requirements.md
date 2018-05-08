@@ -23,14 +23,14 @@ Any following version works better.
 PHP extensions
 Not strictly required, but highly recommended for performance and functionality reasons.
 
-* APC
-* curl
-* hash
-* iconv
-* json
-* posix
-* SimpleXML
-* zlib
+* `APC`
+* `curl`
+* `hash`
+* `iconv`
+* `json`
+* `posix`
+* `SimpleXML`
+* `zlib`
 
 
 ### Other PHP requirements
