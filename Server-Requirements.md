@@ -1,0 +1,104 @@
+# Garp 3 Hosting Server requirements
+
+
+## PHP
+PHP 7.0 is a bare minimum.
+Any following version works better.
+
+### PHP Extensions (minimal)
+* `GD2` library (default)
+* `ctype`
+* `dom`
+* `mbstring`
+* `memcache`
+* `pcre`
+* `pdo`
+* `pdo_mysql`
+* `Reflection`
+* `session`
+* `SPL`
+* `zip`
+
+### PHP Extensions (preferred)
+PHP extensions
+Not strictly required, but highly recommended for performance and functionality reasons.
+
+* APC
+* curl
+* hash
+* iconv
+* json
+* posix
+* SimpleXML
+* zlib
+
+
+### Other PHP requirements
+* `fopen` wrappers must be enabled.
+* The same PHP version has to be available on the command line.
+
+## Database
+MySQL 5.7 or later, with:
+* an account with full permissions except `GRANT`
+* a separate production and a staging database
+* Optional but preferred: global setting `default_week_format = 3`.
+
+
+## Web server (f.i. Apache)
+* With a folder /public as webroot, within a writable folder
+* with `mod_rewrite` module enabled (or equivalent)
+* with `mod_setenvif` module enabled
+* ability to call `mod_rewrite` commands from `.htaccess` files
+	
+## Other packages / services
+* Memcache
+* Git client on CLI
+* SSH access, with write permissions in a folder which contains the /public webroot.
+
+_On permissions / file ownership:_
+If the webserver php user (f.i. apache) differs from the ssh user, one user should be able to modify and delete files that were created by the other user, and vice versa. This should function without any manual actions, for instance through a shared group or with an extension such as `suphp`.
+* cronjob and `at` (Unix scheduling daemon) support
+* `nl_NL` + `en_US` locales installed
+* `vim`, or at least `vi` editor
+
+
+
+## Domains
+In addition to the production server there needs to be a staging environment. This does not need to be a separate physical server or vps, but there needs to be a `staging.example.com` url (where `example.com` is the url of the live / production site) which points to a vhost which is separated from the production environment.
+A separate SSH-user for the staging environment is preferred.
+
+## Diskspace
+* Approx. 300 MB for platform- and application code
+* Uploaded images × 2 (for scaling)
+* Media and documents
+
+Required: Total space x2 (for production + staging server)
+
+
+## Memory
+We heavily prefer being able to set max_execution_time and memory_limit from PHP.
+If we are not able to do that but if the situation will still require more working memory, we will request an increase.
+
+
+## SSH
+* SSH account with access to at least 1 level above webroot.
+* SSH user needs to have access to MySQL, Git, PHP as well as the software requirements as listed above.
+* We heavily prefer public key authentication over a user / password setup.
+* We need SSH access from the webserver to github.com, so please keep port 22 open to at least this domain.
+
+We also need to be able to view logs, especially error logs. Normally this would consist of the correct disk permissions on the logs directory.
+
+## Separate vhost for staging environment
+
+`staging.<domain>`
+
+This staging vhost needs to point to a different disk location than the production vhost. Same or different server instance.
+
+## MySQL databases
+For production:
+database- and username: `<domainname>_p`
+
+For staging:
+database- and username: `<domainname>_s`
+
+Due to MySQL restrictions <domainname> can be shortened.
