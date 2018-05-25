@@ -46,6 +46,7 @@ Documentation roughly grouped into meaningful sections:
 - [Unit testing](unit-testing)
 - [E2E testing](e2e-testing)
 - [A/B testing](ab-testing)
+- [Functions](functions)
 
 ## Modules
 - [CMS](cms)
