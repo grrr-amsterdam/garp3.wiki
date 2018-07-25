@@ -38,7 +38,7 @@ Not strictly required, but highly recommended for performance and functionality 
 * The same PHP version has to be available on the command line.
 
 ## Database
-MySQL 5.7 or later, with:
+A minimum version of MySQL 5.7 or MariaDB 10.2, with:
 * an account with full permissions except `GRANT`
 * a separate production and a staging database
 * Optional but preferred: global setting `default_week_format = 3`.
