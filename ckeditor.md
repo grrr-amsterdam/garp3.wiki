@@ -43,6 +43,45 @@ Special window. parameters
 - `window.WYSIWYG_CSS_URL` Path to css file to use in wysiwig editor. Ideally this would only include those CSS definitions relevant to the content added with this editor. This is best added to cms-stylesheets.phtml (to keep it variable). 
 For example: `window.WYSIWYG_CSS_URL = '<?php echo $this->assetUrl('cms-wysiwyg.css') ?>';`
 - `window.VIDEO_WIDTH` If this is defined, the garp plugin allows videos to be embedded. This is used in `Garp.videoTpl` to customize the placement of video embeds. This is defined in content/admin.phtml.
+- `window.WYSIWYG_EDITOR_CONFIG` can be used to extend CKEditor config on the application-side. An example:
+
+```js
+window.WYSIWYG_CKEDITOR_CONFIG = {
+    // Allow only these tags (=true for all of them)
+    allowedContent: true,
+	extraAllowedContent: 'p(*)',
+	customConfig: '',
+    format_tags: 'p;h1;h2;h3;h4',
+
+    // Available buttons
+    toolbar: [
+        ['Bold', 'Italic', '-', 'RemoveFormat'],
+        ['Link', 'Unlink'],
+        ['NumberedList', 'BulletedList', 'Blockquote', 'Format'],
+        ['Cut', 'Copy', 'Paste', 'PasteText', 'PasteFromWord', '-', 'Undo', 'Redo', '-', 'Source', '-', 'CharCount'],
+		['Styles']
+    ],
+
+	stylesSet: [
+		{
+		    name: 'Default', element: 'p'
+		},
+		{
+		    name: 'Intro', element: 'p', attributes: {
+				'class': 'intro'
+			}
+		},
+		{
+			name: 'Alert', element: 'p', attributes: {
+			    'class': 'alert'
+			}
+		}
+	],
+
+    // Disable CKEditor's own image plugin
+    removePlugins: 'image'
+};
+```
 
 Further configuration
 ---------------------
