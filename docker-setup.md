@@ -1,7 +1,7 @@
 ## Grab Docker Desktop
 Docker Desktop contains all tools you need to run Docker and Docker Compose: [Download](https://www.docker.com/products/docker-desktop) and install it.
 
-## Start the Docker client
+## Start the Docker client 🐳
 Make sure the happy little whale is running in your task bar.
 
 ## Optional: the `dock` shortcut to run Docker commands
