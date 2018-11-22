@@ -1,41 +1,16 @@
 # Docker Setup
 
-## Grab the Docker client
-You will need the client which uses native containerization, as opposed to a VirtualBox layer.
-This is always the case on Linux, but on Mac and Windows you need the Beta client (at least, in July 2016).
-https://beta.docker.com
+## Grab Docker Desktop
+Docker Desktop contains all tools you need to run Docker and Docker Compose: [Download](https://www.docker.com/products/docker-desktop) and install it.
 
 ## Start the Docker client
 Make sure the happy little whale is running in your task bar.
-
-## Docker-sync
-To improve performance during development with Docker, we use the `docker-sync` Ruby gem.
-Be sure to have it installed with one of these methods:
-
-### Method 1: One-off
-```bash
-$ gem install docker-sync
-```
-
-### Method 2: Bundler
-Include it in your `Gemfile`:
-```
-gem 'docker-sync', '~> 0.4.6'
-```
-Install Bundler if you don't have it yet:
-```bash
-$ gem install bundler
-```
-Then use Bundler to install your Ruby dependencies:
-```bash
-$ bundle install
-```
 
 ## Optional: the `dock` shortcut to run Docker commands
 Install the shortcut below in your shell to shorten the syntax to run commands on your running `web` container.
 Now, instead of:
 ```bash
-$ docker exec -it myproject_web_1 [command]
+$ docker-compose exec web [command]
 ```
 You can run:
 ```bash
@@ -53,13 +28,16 @@ $ dock g snippet create
 For in your `~/.bash_profile`:
 ```bash
 function dock {
-    docker exec -it ${PWD##*/}_web_1 "$@"
+    docker-compose exec web "$@"
 }
 ```
 ### Fish shell
 Add this function with `funced dock` and then save with `funcsave dock`.
 ```bash
 function dock
-    docker exec -it (basename $PWD)_web_1 $argv
+    docker-compose exec web $argv
 end
 ```
+
+### ZSH
+Activate the `docker-compose` bundle. And use the alias `dce web ...`
