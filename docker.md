@@ -66,9 +66,7 @@ $ docker-compose exec [service] gulp
 
 ## Change your stack
 
-There're occasion when you want to change the stack. Add port mapping, using NFS on MacOS, changing env vars or adding volumes are all changes you can do in `docker-compose.override.yml`. Don't commit that file. It's automatically merged with `docker-compose.yml`. Read more about [using multiple Compose configurations](https://docs.docker.com/compose/extends/).
-
-
+There're occasion when you want to change the stack. Add port mapping, [using NFS on MacOS](#Docker-NFS), changing env vars or adding volumes are all changes you can do in `docker-compose.override.yml`. Don't commit that file. It's automatically merged with `docker-compose.yml`. Read more about [using multiple Compose configurations](https://docs.docker.com/compose/extends/).
 
 ## Running commands on the container
 There are two ways of running commands in a Docker context.
