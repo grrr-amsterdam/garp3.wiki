@@ -71,3 +71,7 @@ It consists of 3 opensource images:
 * the [web server](https://github.com/grrr-amsterdam/garp3-httpd-docker)
 * the [database server](https://github.com/grrr-amsterdam/garp3-db-docker)
 * and the [data storage container](https://github.com/grrr-amsterdam/garp3-data-docker)
+
+## Docker is slow
+
+Docker has performance issues on MacOS. Try using [NFS to fix it](Docker-NFS).
