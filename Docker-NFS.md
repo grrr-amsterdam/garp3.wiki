@@ -1,4 +1,4 @@
-Docker has performance issues on MacOS. Nowadays it's way better, but Docker is slow when handling a lot of files. So try to keep the amount of files mapped from your host to the container as low as possible. Running `gulp` is hard for Docker because of the amount of files it has to handle and the fact that those files are on the host.
+Docker has performance issues on MacOS. Nowadays it's way better, but Docker is slow when handling a lot of files. Try to keep the amount of files mapped from your host to the container as low as possible. Running `gulp` is hard for Docker because of the amount of files it has to handle and the fact that those files are on the host.
 
 With NFS you can solve this problem. Run this script to configure NFS on your host. It's a one time job.
 
