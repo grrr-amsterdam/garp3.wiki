@@ -23,10 +23,6 @@ This will pull images, build containers and fire up the Docker Compose cluster, 
 
 To access a container you have to add a port mapping to the service in the Docker Compose configuration. A common port mapping is `10000:80`. This will map port 80 in the container to port 10000 on the host. The application is available on [localhost:10000](http://localhost:10000).
 
-## Execute commands in a container
-
-There are two ways to run a command in a container. `exec` or `run`. The first executes the command inside a running container. The second spins up a new container, executes the command and stops the container. Mostly you have to use `exec`.
-
 ## Preparing the project
 ### Database
 First off, you need a functional database. You can either start off with an empty database, or use a dump from the (production) database server.
@@ -62,51 +58,38 @@ There are two ways of running commands in a Docker context.
 
 ### On a running container
 ```bash
-$ dock [command]
+docker-compose exec [service] [command]
 ```
-Which is short for:
-```bash
-$ docker exec -it [project]_web_1 [command]
-```
-This is the most efficient way, it will execute on the running container.
 
 ### On a new container
 You can also spin up a new 'web' container for a one-off command:
 ```bash
-$ docker-compose run web [command]
+$ docker-compose run [service] [command]
 ```
 This takes up its own resources (thus slower and less efficient) and you can not control the running instance in this way. But it provides an isolated environment and easy syntax.
 
 ### Examples
 Get directory listing within the container:
 ```bash
-$ dock ls
+$ docker-compose exec [service] ls
 ```
 
 Install NPM packages with the npm version installed in the container:
 ```bash
-$ dock npm i
+$ dock-compose exec [service] i
 ```
 
 Run a Garp 'Spawn' command, generating models:
 ```bash
-$ dock g spawn
+$ dock-compose exec [service] g spawn
 ```
 
 ### Logging into the container
+
 With the same `exec` command, we can also open a shell session to our web server container:
 ```bash
-$ dock bash
+$ docker-compose exec [service] bash
 ```
-or if you want Fish shell:
-```bash
-$ dock fish
-```
-Or connect to the database container instead:
-```bash
-$ docker exec -it [project]_db_1 bash
-```
-The names `web` and `db` correspond with container names configured in `docker-compose.yml`, `web_1` is incorporated in the `dock` shortcut.
 
 ## Stopping the Docker environment
 Stop the cluster:
