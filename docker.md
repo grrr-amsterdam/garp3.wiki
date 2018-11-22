@@ -1,3 +1,7 @@
+# Getting started
+
+If you're not familiar with Docker read [the getting started on docker.com](https://docs.docker.com/get-started/). Get yourself familiar with images, containers and services. Also read about volumes and port mappings. Then you're ready to start!
+
 # Setup
 First, make sure you followed our [Docker setup](docker-setup) instructions.
 
@@ -5,6 +9,8 @@ In case you run into problems, refer to the [Docker troubleshooting](docker-trou
 
 # Usage
 [Starting up the containers](#starting-up-the-docker-containers)
+
+[Accessing services](#accessing-services)
 
 [Preparing the project](#preparing-the-project)
 
@@ -19,7 +25,9 @@ In case you run into problems, refer to the [Docker troubleshooting](docker-trou
 * Run `docker-compose up`
 This will pull images, build containers and fire up the Docker Compose cluster, returning the log output of all containers (both database and web server) directly into your terminal.
 
-## Accessing containers
+Use `docker-compose start` when the `docker-compose.yml` hasn't changed and you can reuse the created containers from `up`. It's a little bit faster to start all services.
+
+## Accessing services
 
 To access a container you have to add a port mapping to the service in the Docker Compose configuration. A common port mapping is `10000:80`. This will map port 80 in the container to port 10000 on the host. The application is available on [localhost:10000](http://localhost:10000).
 
