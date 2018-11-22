@@ -1,5 +1,3 @@
-# Docker Setup
-
 ## Grab Docker Desktop
 Docker Desktop contains all tools you need to run Docker and Docker Compose: [Download](https://www.docker.com/products/docker-desktop) and install it.
 
