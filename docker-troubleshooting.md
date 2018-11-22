@@ -25,19 +25,13 @@ _Remove the dollar signs for Fish shell._
 
 ```bash
 $ docker-compose stop
-$ docker stop $(docker ps -a -q)
-$ docker-sync-stack start
 ```
 
 ### Snafu'er than Snafu ☠️
 If everything is still failing and you're close to insanity, you can try this collection of hardcore methods. Be prepared to lose all of your (database) data though:
 ```bash
 $ docker-compose stop
-$ docker-sync-stack clean
-$ docker stop $(docker ps -a -q)
-$ docker rm -f $(docker ps -a -q)
-$ docker rmi -f $(docker images -q)
-$ docker system prune
+$ docker-compose rm -v 
 ```
 
 ## Old version of a Docker image
@@ -46,18 +40,20 @@ To enforce a pull of the latest used Docker images:
 $ docker-compose pull
 ```
 
+Use `docker-compose up --build` to recreate the containers.
+
 ## Node is going cray-cray / `npm install` is choking!
 If you have done an `npm install` before on your host system (f.i. OSX), these are not compiled for the right system inside the web server (Debian). 
 
 Solution is to compile again inside the container:
 ```bash
 $ rm -rf node_modules
-$ dock npm i
+$ docker-compose exec [service] npm i
 ```
 
 ## Can't reach host
 * Is Docker running?
-* Are you using the right IP address? In the Docker for Mac (beta / edge) client this is `localhost` by default, in the older Docker-machine client this is `192.168.99.100`.
+* Did you add a port mapping?
 
 ## MySQL error
 MySQL at it again 🙄
