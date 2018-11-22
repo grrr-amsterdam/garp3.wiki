@@ -14,29 +14,30 @@ In case you run into problems, refer to the [Docker troubleshooting](docker-trou
 
 [Stopping](#stopping-the-docker-environment)
 
-
-## The `dock` shortcut
-The commands below assume you have the `dock` shortcut in place, as described in the [Docker setup](docker-setup) instructions. If you don't have that, use:
-```bash
-docker exec -it [project]_web_1 [command]
-```
-instead of `dock [command]`.
-
 ## Starting up the Docker containers
 * `cd` into to the project directory.
-* Run `docker-sync-stack start`
-This will start `docker-sync` and fire up the Docker Compose cluster, returning the log output of all containers (both database and web server) directly into your terminal.
-* Now you can run the site on [localhost](http://localhost), or a custom hostname you have defined in `/etc/hosts`, pointing to `127.0.0.1`.
+* Run `docker-compose up`
+This will pull images, build containers and fire up the Docker Compose cluster, returning the log output of all containers (both database and web server) directly into your terminal.
+
+## Accessing containers
+
+To access a container you have to add a port mapping to the service in the Docker Compose configuration. A common port mapping is `10000:80`. This will map port 80 in the container to port 10000 on the host. The application is available on [localhost:10000](http://localhost:10000).
+
+## Execute commands in a container
+
+There are two ways to run a command in a container. `exec` or `run`. The first executes the command inside a running container. The second spins up a new container, executes the command and stops the container. Mostly you have to use `exec`.
 
 ## Preparing the project
 ### Database
 First off, you need a functional database. You can either start off with an empty database, or use a dump from the (production) database server.
-Then, make sure your Docker container is running (with `docker-sync-stack start`).
+Then, make sure your Docker container is running.
 
 #### Database without content
-* Run `dock g spawn` to setup the database scheme and the MySQL views.
-* Run `dock g snippet create` to create essential text snippets (often necessary, not always).
-* Run `dock g spawn --e=testing` and `dock g snippet create --e=testing` to prepare the unit testing database.
+[Run the commands](#Execute commands in a container) below in the container that runs Garp. Usually `web` or `app`. 
+
+* Run `g spawn` to setup the database scheme and the MySQL views.
+* Run `g snippet create` to create essential text snippets (often necessary, not always).
+* Run `g spawn --e=testing` and `dock g snippet create --e=testing` to prepare the unit testing database.
 
 #### Database with content
 * Place an `.sql` database dump (f.i. from the production database) in the root of your project directory.
