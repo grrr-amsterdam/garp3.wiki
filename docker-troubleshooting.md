@@ -7,7 +7,12 @@ To stop those on a default OSX install:
 $ sudo apachectl stop
 $ mysql.server stop
 ```
-Or if there's another Docker Compose instance running, `cd` to that project dir and shut down the cluster:
+Or if there's another Docker Compose instance running, list all running containers:
+```bash
+$ docker ps
+```
+
+The `PORTS` column contains the port mappings of a container. Search for the conflicting ports. You can kill that container (`docker kill [CONTAINER ID]`) or `cd` to the project dir and shut down the Docker Compose cluster:
 ```bash
 $ docker-compose stop
 ```
