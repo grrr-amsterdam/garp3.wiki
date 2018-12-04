@@ -82,7 +82,8 @@ Change the volume configuration of your app container in `docker-compose.overrid
 version: '3'
 services:
   app:
-    - "appdata:/var/www/html"
+    volumes:
+      - "appdata:/var/www/html"
 volumes:
   appdata:
     driver: local
