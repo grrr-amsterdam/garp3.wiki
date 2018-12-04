@@ -82,9 +82,9 @@ Change the volume configuration of your app container in `docker-compose.overrid
 version: '3'
 services:
   app:
-    - "app:/var/www/html"
+    - "appdata:/var/www/html"
 volumes:
-  app:
+  appdata:
     driver: local
     driver_opts:
       type: nfs
