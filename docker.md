@@ -93,12 +93,12 @@ $ docker-compose exec [service] ls
 
 Install NPM packages with the npm version installed in the container:
 ```bash
-$ dock-compose exec [service] npm i
+$ docker-compose exec [service] npm i
 ```
 
 Run a Garp 'Spawn' command, generating models:
 ```bash
-$ dock-compose exec [service] g spawn
+$ docker-compose exec [service] g spawn
 ```
 
 ### Logging into the container
