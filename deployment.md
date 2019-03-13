@@ -14,13 +14,20 @@ cap staging deploy
 ```
 This will deploy your code to the *staging* server. If you replace integration by either *production* or *integration*, you will deploy to that server. Running this command will start Garp’s Capistrano deploy script. The script also runs database and cache processes. After it has finished successfully (meaning it doesn’t mention a rollback at the end), you should be able to see your latest and greatest code on the server you've specified.
 
+### Deploying to production
+
+You have to confirm a deploy to production. You can disable this behaviour eg. for auto deployments.
+
+```
+cap production deploy interactive=false
+```
 
 ### Deploying another branch
-If you want to deploy a different branch than master, you can either provide it as a commandline argument or configure it in a file.
+If you want to deploy a different branch than master, you can either provide it as a command line argument or configure it in a file.
 
-To provide it on the commandline:
+To provide it on the command line:
 ```
-$ cap staging deploy -s branch=my-branch
+$ cap staging deploy branch=my-branch
 ```
 
 To configure it on a more permanent basis, do so in **/applications/configs/deploy.rb** in your project folder, specifying the **branch** parameter:
@@ -36,6 +43,10 @@ end
 ```
 
 Don't forget to build and distribute your assets!
+
+### Environment variables
+
+The parameters added to the `cap` command are environment variables. For example `branch`, `tag` or `interactive` are environment variables as well.
 
 ### Rolling back a deploy
 We all know that we never make mistakes at Grrr. But should an unfortunate day like that ever occur in the future, we have an instant undo function on our hands.
