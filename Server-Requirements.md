@@ -8,7 +8,7 @@ Any following version works better.
 ### PHP Extensions (minimal)
 * `ctype`
 * `dom`
-* `gd` library (default) version 2
+* `gd` library (default)
 * `mbstring`
 * `memcached`
 * `pcre`
