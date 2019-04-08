@@ -2,7 +2,7 @@
 
 
 ## PHP
-PHP 7.0 is a bare minimum.
+PHP 7.1 is a bare minimum.
 Any following version works better.
 
 ### PHP Extensions (minimal)
