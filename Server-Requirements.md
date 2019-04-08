@@ -6,13 +6,13 @@ PHP 7.0 is a bare minimum.
 Any following version works better.
 
 ### PHP Extensions (minimal)
-* `GD2` library (default)
 * `ctype`
 * `dom`
+* `gd` library (default) version 2
 * `mbstring`
 * `memcached`
 * `pcre`
-* `pdo`
+* `PDO`
 * `pdo_mysql`
 * `Reflection`
 * `session`
@@ -32,10 +32,29 @@ Not strictly required, but highly recommended for performance and functionality 
 * `SimpleXML`
 * `zlib`
 
-
 ### Other PHP requirements
 * `fopen` wrappers must be enabled.
 * The same PHP version has to be available on the command line.
+
+### Test PHP settings
+
+To test the installed PHP extensions for the CLI run `php -m`. The PHP used by the webserver could defer. Create index.php in the document root of the webserver to list the available extensions:
+
+```
+<?php
+# index.php
+print_r(get_loaded_extensions());
+?>
+```
+
+To test CLI and webserver use the same PHP. Create `index.php` in the the document root of the webserver. And execute `php --version` on the CLI. The versions 
+
+```
+<?php
+# index.php
+phpinfo();
+?>
+```
 
 ## Database
 A minimum version of MySQL 5.7 or MariaDB 10.2, with:
