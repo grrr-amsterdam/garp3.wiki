@@ -62,13 +62,46 @@ A minimum version of MySQL 5.7 or MariaDB 10.2, with:
 * a separate production and a staging database
 * Optional but preferred: global setting `default_week_format = 3`.
 
+### MySQL configuration
+
+Configuration:
+```
+[mysqld]
+sql_mode=NO_ENGINE_SUBSTITUTION,NO_AUTO_CREATE_USER,STRICT_ALL_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ZERO_IN_DATE,NO_ZERO_DATE
+skip-external-locking
+explicit_defaults_for_timestamp = 1
+```
+
+For production:
+database- and username: `<domainname>_p`
+
+For staging:
+database- and username: `<domainname>_s`
+
+Due to MySQL restrictions <domainname> can be shortened.
+
+### Test the configuration
+
+Run `mysql --version` to check the installed version of MySQL or MariaDB.
+
+To test the values of the required configuration execute this query:
+
+```mysql
+SHOW variables WHERE variable_name IN ('sql_mode', 'skip-external-locking', 'explicit_defaults_for_timestamp')
+```
+
+To execute it from the cli wrap it: `mysql -e "COPY THE ABOVE QUERY"`.
+
+Other variables could be checked by adjusting the string between the brackets.
 
 ## Web server (f.i. Apache)
 * With a folder /public as webroot, within a writable folder
 * with `mod_rewrite` module enabled (or equivalent)
 * with `mod_setenvif` module enabled
 * ability to call `mod_rewrite` commands from `.htaccess` files
-	
+
+To test run `apachectl -M` or `httpd -M`.
+
 ## Other packages / services
 * Memcache
 * Git client on CLI
@@ -112,21 +145,3 @@ We also need to be able to view logs, especially error logs. Normally this would
 `staging.<domain>`
 
 This staging vhost needs to point to a different disk location than the production vhost. Same or different server instance.
-
-## MySQL databases
-
-Configuration:
-```
-[mysqld]
-sql_mode=NO_ENGINE_SUBSTITUTION,NO_AUTO_CREATE_USER,STRICT_ALL_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ZERO_IN_DATE,NO_ZERO_DATE
-skip-external-locking
-explicit_defaults_for_timestamp = 1
-```
-
-For production:
-database- and username: `<domainname>_p`
-
-For staging:
-database- and username: `<domainname>_s`
-
-Due to MySQL restrictions <domainname> can be shortened.
