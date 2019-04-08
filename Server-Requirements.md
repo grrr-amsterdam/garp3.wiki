@@ -38,20 +38,18 @@ Not strictly required, but highly recommended for performance and functionality 
 
 ### Test PHP settings
 
-To test the installed PHP extensions for the CLI run `php -m`. The PHP used by the webserver could defer. Create index.php in the document root of the webserver to list the available extensions:
+To test the installed PHP extensions for the CLI run `php -m`. The PHP used by the webserver could defer. Create a file `index.php` in the document root of the webserver. Open the url to your webserver to get the list with available PHP extensions:
 
 ```
 <?php
-# index.php
 print_r(get_loaded_extensions());
 ?>
 ```
 
-To test CLI and webserver use the same PHP. Create `index.php` in the the document root of the webserver. And execute `php --version` on the CLI. The versions 
+To test CLI and webserver use the same PHP. Replace the content of the previously created file and reload the page.
 
 ```
 <?php
-# index.php
 phpinfo();
 ?>
 ```
@@ -90,9 +88,9 @@ To test the values of the required configuration execute this query:
 SHOW variables WHERE variable_name IN ('sql_mode', 'skip-external-locking', 'explicit_defaults_for_timestamp')
 ```
 
-To execute it from the cli wrap it: `mysql -e "COPY THE ABOVE QUERY"`.
+To execute it from the CLI add the query to this command: `mysql -e "{THE QUERY}"`.
 
-Other variables could be checked by adjusting the string between the brackets.
+Other variables could be checked by adjusting the strings between the brackets.
 
 ## Web server (f.i. Apache)
 * With a folder /public as webroot, within a writable folder
@@ -100,7 +98,9 @@ Other variables could be checked by adjusting the string between the brackets.
 * with `mod_setenvif` module enabled
 * ability to call `mod_rewrite` commands from `.htaccess` files
 
-To test run `apachectl -M` or `httpd -M`.
+### Testing
+
+To list the active Apache module run `apachectl -M` or `httpd -M` on the CLI.
 
 ## Other packages / services
 * Memcache
