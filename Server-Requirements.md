@@ -38,7 +38,9 @@ Not strictly required, but highly recommended for performance and functionality 
 
 ### Test PHP settings
 
-To test the installed PHP extensions for the CLI run `php -m`. The PHP used by the webserver could defer. Create a file `index.php` in the document root of the webserver. Open the url to your webserver to get the list with available PHP extensions:
+To test the installed PHP extensions for the CLI run `php -m`. 
+
+To test in the webserver context create a file `index.php` in the document root of the webserver. Open the url to your webserver to get the list with available PHP extensions:
 
 ```
 <?php
