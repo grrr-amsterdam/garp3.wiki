@@ -106,7 +106,8 @@ To list the active Apache module run `apachectl -M` or `httpd -M` on the CLI.
 
 ## Other packages / services
 * Memcache
-* Git client on CLI
+* Git client on CLI 
+  Run `git clone git@github.com:grrr-amsterdam/garp3.git` to test the communication with GitHub.
 * SSH access, with write permissions in a folder which contains the /public webroot.
 
 _On permissions / file ownership:_
