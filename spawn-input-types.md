@@ -28,7 +28,7 @@ If you want to get fancy:
 }
 ```
 
-Setting the maxLength to 124 or less will result in a limited, single-line input field in the cms. Setting it to 255 or less will result in a VARCHAR column in MySql and will thus be more efficient than not limiting it.
+Setting the maxLength to 124 or less will result in a limited, single-line input field in the CMS. Setting it to 255 or less will result in a VARCHAR column in MySql and will thus be more efficient than not limiting it.
 
 
 
@@ -37,13 +37,13 @@ An ‘html’ type input field contains formatted text. If its rich property is 
 
 This will render an old-style rich text editor. We also support the recommended CKEditor. In that case, specify `"wysiwyg": true` or `"wysiwyg: "rich"`. [For more info, look here.](ckeditor)
 
-The boolean rich parameter indicates whether this field has fancy formatting features enabled in the cms:
+The boolean rich parameter indicates whether this field has fancy formatting features enabled in the CMS:
 ```
 "inputs": {
 	"my_sad_story": {
 		"type": "html",
 		"rich": false
-}
+	}
 }
 ```
 Inputs without a provided type, of which the name ends in ‘description’, will be assumed to be html.
@@ -66,7 +66,7 @@ What you need at least:
 "inputs": {
 	"my_favorite_number": {
 		"type": "numeric"
-}
+	}
 }
 ```
 
@@ -98,7 +98,7 @@ If you want to store signed numbers:
 Inputs without a provided type, of which the name ends in ‘id’, will be assumed to be numeric.
 
 ### checkbox  |  a boolean value
-A checkbox type input field obviously yields a checkbox in the cms, and is stored as TINYINT in the database. As user input can not be detected, it can’t be made required. But you can set a default value for it.
+A checkbox type input field obviously yields a checkbox in the CMS, and is stored as TINYINT in the database. As user input can not be detected, it can’t be made required. But you can set a default value for it.
 
 ```
 "inputs": {
@@ -133,7 +133,7 @@ What you need at least:
 }
 ```
 
-The sauce names will be displayed in the cms dropdown selector, as well as be used as enum option value in the database.
+The sauce names will be displayed in the CMS dropdown selector, as well as be used as enum option value in the database.
 
 
 If you want to get fancy:
@@ -143,15 +143,15 @@ If you want to get fancy:
 	"favorite_sauce": {
 		"type": "enum",
 		"options": {
-                "AI": "aioli",
-                "HA": "habanero sauce",
-                "PI": "piccalilli"
-            },
-            "maxLength": 14,
-            "label": "My favorite sauce",
-            "default: "AI"
-        }
+			"AI": "aioli",
+			"HA": "habanero sauce",
+			"PI": "piccalilli"
+		},
+		"maxLength": 14,
+		"label": "My favorite sauce",
+		"default": "AI"
+	}
 }
 ```
 
-The sauce names will be displayed in the cms dropdown selector, but the 2 letter sauce code will be stored as the enum value in the database.
+The sauce names will be displayed in the CMS dropdown selector, but the 2 letter sauce code will be stored as the enum value in the database.
