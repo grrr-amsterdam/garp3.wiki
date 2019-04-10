@@ -73,12 +73,12 @@ explicit_defaults_for_timestamp = 1
 ```
 
 For production:
-database- and username: `<domainname>_p`
+database- and username: `<projectname>_p`
 
 For staging:
-database- and username: `<domainname>_s`
+database- and username: `<projectname>_s`
 
-Due to MySQL restrictions <domainname> can be shortened.
+Due to MySQL restrictions <projectname> can be shortened.
 
 ### Test the configuration
 
@@ -107,7 +107,7 @@ To list the active Apache module run `apachectl -M` or `httpd -M` on the CLI.
 ## Other packages / services
 * Memcache
 * Git client on CLI 
-  Run `git clone git@github.com:grrr-amsterdam/garp3.git` to test the communication with GitHub.
+  Run `ssh -T git@github.com` to test the communication with GitHub.
 * SSH access, with write permissions in a folder which contains the /public webroot.
 
 _On permissions / file ownership:_
