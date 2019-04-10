@@ -38,7 +38,7 @@ Not strictly required, but highly recommended for performance and functionality 
 
 ### Test PHP settings
 
-To test the installed PHP extensions for the CLI run `php -m`. 
+To test the installed PHP extensions for the CLI run `php -m`.
 
 To test in the webserver context create a file `index.php` in the document root of the webserver. Open the url to your webserver to get the list with available PHP extensions:
 
@@ -48,7 +48,7 @@ print_r(get_loaded_extensions());
 ?>
 ```
 
-To test CLI and webserver use the same PHP. Replace the content of the previously created file and reload the page.
+To test CLI and webserver use the same PHP version run `php --version` on the CLI. And replace the content of the previously created file and reload the page. The PHP version used by the webserver will be shown.
 
 ```
 <?php
