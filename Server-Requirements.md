@@ -106,8 +106,8 @@ To list the active Apache module run `apachectl -M` or `httpd -M` on the CLI.
 
 ## Other packages / services
 * Memcache
-* Git client on CLI 
-  Run `ssh -T git@github.com` to test the communication with GitHub.
+* Git client on CLI
+* Communication with GitHub: run `ssh -T git@github.com` to test it.
 * SSH access, with write permissions in a folder which contains the /public webroot.
 
 _On permissions / file ownership:_
