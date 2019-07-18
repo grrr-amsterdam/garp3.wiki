@@ -31,6 +31,8 @@ Visibility in the cms
 ## info
 A human-friendly explanation or note to accompany this field in the cms
 
+## searchable (default: null, boolean)
+Whether or not the column is used when searching in admin. Text fields are searchable by default. Numeric fields are not searchable.
 
 ## unique (default: false)
 Whether the record value for this field should be unique in the database. Note that all records in the database already should be unique before this setting is applicable.
