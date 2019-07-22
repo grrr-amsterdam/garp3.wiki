@@ -2,9 +2,9 @@
 
 
 ## PHP
-PHP 7.1 is a bare minimum for the latest version of Garp.
-PHP 7.2 works too, but needs disabling of deprecation warnings.
-PHP 7.3+ is not compatible as of yet.
+* PHP 7.1 is a bare minimum for the latest version of Garp.
+* PHP 7.2 works too, but needs disabling of deprecation warnings.
+* PHP 7.3+ is not compatible as of yet.
 
 ### PHP Extensions (minimal)
 * `ctype`
