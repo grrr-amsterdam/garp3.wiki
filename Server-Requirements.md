@@ -56,7 +56,7 @@ To test CLI and webserver use the same PHP version run `php --version` on the CL
 phpinfo();
 ?>
 ```
-Afterwards, please make sure there is no publicly available file that call `phpinfo()`, since this forms a security risk.
+Afterwards, please make sure there is no publicly available file that call `phpinfo()`, since this is considered a security risk.
 
 ## Database
 A minimum version of MySQL 5.7 or MariaDB 10.2, with:
