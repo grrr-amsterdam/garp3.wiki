@@ -9,6 +9,9 @@ For instance, MyModel.json could look like this:
 }
 ```
 
+## table
+Use this to override the default table name (this would be the name of the model in lowercase).
+
 ## order
 (My)Sql statement that represents the default ordering of this model in the cms.
 
