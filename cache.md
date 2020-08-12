@@ -8,7 +8,7 @@
 
 You can always clear your local query cache + static html cache on the commandline:
 ```
-$ php garp/scripts/garp.php cache clear
+$ php vendor/bin/g cache clear --e=development (or another environment)
 ```
 
 
