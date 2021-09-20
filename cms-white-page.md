@@ -6,4 +6,4 @@ You can create all required folders and the correct permissions with the followi
 
 `./vendor/bin/g folders createRequired --e=development`
 
-`./vendor/bin/g folders permissions set --e=development`
+`./vendor/bin/g permissions set --e=development`
